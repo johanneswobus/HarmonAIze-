@@ -1,0 +1,210 @@
+{
+  "id": "owasp-llm",
+  "name": "OWASP Top 10 for LLMs & Generative AI",
+  "shortName": "OWASP LLM v2.0",
+  "type": "FRAMEWORK",
+  "category": "Industry Standard",
+  "categoryKey": "TECHNICAL_SECURITY",
+  "categoryLabel": "Technische KI-Sicherheit & AppSec",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "TECHNICAL_DEFENSE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Globaler Industriestandard für Anwendungsentwickler und IT-Sicherheit. Deckt Prompt Injection, RAG Poisoning, Insecure Output Handling und Model Denial of Service ab.",
+  "version": "2025/2026 Edition",
+  "organization": "OWASP Foundation",
+  "author": "OWASP Foundation",
+  "description": "Der globale De-facto-Sicherheitsstandard für die 10 kritischsten Schwachstellen und Entwurfsfehler bei Large Language Model Anwendungen.",
+  "badgeColor": "cyan",
+  "totalControlsCount": 10,
+  "officialUrl": "https://genai-security-project.github.io/crosswalk/",
+  "reviewStatus": "UNREVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Initialer Standard-Import. Zwingend: Freigabe durch Lead Auditor vor Konformitätsbewertung erforderlich.",
+  "isActive": true,
+  "importedAt": "2026-09-10T07:02:47.403Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM01:2025"
+      ],
+      "controlTitles": [
+        "Prompt Injection (Direct & Indirect)"
+      ],
+      "requirementSummary": "Primary focus area detailing direct jailbreaks, indirect data ingestion vectors, and end-to-end defense in depth architectures.",
+      "auditQuestion": "Are untrusted inputs structurally separated from system instructions via privilege boundaries?",
+      "recommendedMitigation": "Separate data and instructions, implement output filtering, and constrain tool privilege scopes."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM02:2025"
+      ],
+      "controlTitles": [
+        "Sensitive Information Disclosure"
+      ],
+      "requirementSummary": "Details risks of exposing PII, proprietary source code, or confidential internal data through generation or context oversharing.",
+      "auditQuestion": "Are user permissions rigorously enforced before retrieving documents into the RAG context window?",
+      "recommendedMitigation": "Implement authorization-aware retrievers and egress DLP filters."
+    },
+    "risk-supply-chain": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM03:2025"
+      ],
+      "controlTitles": [
+        "Supply Chain Vulnerabilities"
+      ],
+      "requirementSummary": "Highlights supply chain risks in training data, base models, plugins, MCP servers, and deployment pipelines.",
+      "auditQuestion": "Are all model dependencies, tokenizers, and plugins pinned and scanned for known vulnerabilities?",
+      "recommendedMitigation": "Maintain signed AIBOMs and verify model artifact checksums against trusted registries."
+    },
+    "risk-data-model-poisoning": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM04:2025"
+      ],
+      "controlTitles": [
+        "Data and Model Poisoning"
+      ],
+      "requirementSummary": "Focuses on vulnerabilities arising from malicious data injected during pre-training or fine-tuning.",
+      "auditQuestion": "Are human feedback (RLHF) and fine-tuning ingestion channels protected from adversarial manipulation?",
+      "recommendedMitigation": "Enforce strict verification on feedback channels and rate-limit public contribution endpoints."
+    },
+    "risk-improper-output-handling": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM05:2025"
+      ],
+      "controlTitles": [
+        "Improper Output Handling"
+      ],
+      "requirementSummary": "Comprehensive guide to downstream vulnerabilities caused by unvalidated LLM output.",
+      "auditQuestion": "Is all generative text treated as untrusted user input by downstream parsers?",
+      "recommendedMitigation": "Apply context-specific sanitizers (DOMPurify, parameterized queries)."
+    },
+    "risk-excessive-agency": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM06:2025"
+      ],
+      "controlTitles": [
+        "Excessive Agency"
+      ],
+      "requirementSummary": "Defines the risks of granting LLMs excessive functionality, excessive permissions, or excessive autonomy without appropriate guardrails.",
+      "auditQuestion": "Are all tool calls with destructive capabilities gated by mandatory step-up human authorization?",
+      "recommendedMitigation": "Minimize tool capabilities, enforce user context propagation, and implement rate limits."
+    },
+    "risk-system-prompt-leakage": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM07:2025"
+      ],
+      "controlTitles": [
+        "System Prompt Leakage"
+      ],
+      "requirementSummary": "Dedicated vulnerability category detailing risks of exposing proprietary instructions.",
+      "auditQuestion": "Has red-teaming verified that the system prompt cannot be elicited via translation or roleplay?",
+      "recommendedMitigation": "Enforce strict separation between code logic and prompt context."
+    },
+    "risk-vector-rag-weakness": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM08:2025"
+      ],
+      "controlTitles": [
+        "Vector and Embedding Weaknesses"
+      ],
+      "requirementSummary": "Details RAG poisoning, embedding inversion, and unauthorized data retrieval.",
+      "auditQuestion": "Are document access permissions validated at both the vector retrieval step and raw document fetch step?",
+      "recommendedMitigation": "Implement dual-layer ACL verification and document sanitization."
+    },
+    "risk-misinformation-hallucination": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM09:2025"
+      ],
+      "controlTitles": [
+        "Misinformation & Hallucination"
+      ],
+      "requirementSummary": "Explores risks of hallucinated outputs, package hallucination (Slopsquatting), and fabricated citations.",
+      "auditQuestion": "Does the application employ retrieval grounding (RAG) and automated citation checks?",
+      "recommendedMitigation": "Ground responses in authoritative documents and verify package dependencies."
+    },
+    "risk-unbounded-consumption": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM10:2025"
+      ],
+      "controlTitles": [
+        "Unbounded Consumption"
+      ],
+      "requirementSummary": "Addresses risks where unconstrained resource consumption leads to denial of service or financial loss.",
+      "auditQuestion": "Are strict limits imposed on input token length, output token generation, and recursive tool executions?",
+      "recommendedMitigation": "Implement multi-tier rate limiting and spend budget circuit breakers."
+    },
+    "risk-agent-goal-hijack": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM06:2025 / Agent Security"
+      ],
+      "controlTitles": [
+        "Excessive Agency & Autonomous Goal Hijacking"
+      ],
+      "requirementSummary": "Detailed guidance on preventing autonomous agent subversion, goal poisoning, and unauthorized tool execution.",
+      "auditQuestion": "Is the agent’s root objective protected from in-context overwriting by intermediary tool outputs?",
+      "recommendedMitigation": "Store root goals in immutable memory structures outside the dynamic conversational context window."
+    },
+    "risk-multi-agent-cascade": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "Agent Security Addendum"
+      ],
+      "controlTitles": [
+        "Multi-Agent Trust Exploitation"
+      ],
+      "requirementSummary": "Guidance on eliminating implicit trust in multi-agent orchestration frameworks (LangGraph, CrewAI, AutoGen).",
+      "auditQuestion": "Are agent communication payloads validated against strict schema definitions before processing by downstream agents?",
+      "recommendedMitigation": "Enforce JSON Schema validation on all inter-agent messages and reject natural language commands in data fields."
+    },
+    "risk-memory-poisoning": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "Agentic Memory Vulnerabilities"
+      ],
+      "controlTitles": [
+        "Persistent Memory Poisoning"
+      ],
+      "requirementSummary": "Guidance on securing episodic, semantic, and working memory in autonomous agent frameworks.",
+      "auditQuestion": "Are agent scratchpads and memory embeddings isolated between user sessions to prevent cross-user contamination?",
+      "recommendedMitigation": "Enforce strict user-session boundaries on all memory retrieval queries."
+    },
+    "risk-sandbox-breakout": {
+      "frameworkId": "owasp-llm",
+      "coverage": "FULL",
+      "controlIds": [
+        "LLM05 / Agent Sandboxing"
+      ],
+      "controlTitles": [
+        "Code Execution Sandboxing & Container Isolation"
+      ],
+      "requirementSummary": "Guidance on securing code interpreter tools, limiting filesystem access, disabling unnecessary syscalls (seccomp), and preventing SSRF.",
+      "auditQuestion": "Are code execution tools restricted to stateless, ephemeral environments that are destroyed immediately after execution?",
+      "recommendedMitigation": "Use serverless microVM sandboxes with 30-second execution timeouts and zero persistent disk access."
+    }
+  }
+}

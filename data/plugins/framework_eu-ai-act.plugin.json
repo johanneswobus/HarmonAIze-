@@ -1,0 +1,281 @@
+{
+  "id": "eu-ai-act",
+  "name": "EU AI Act (Verordnung EU 2024/1689)",
+  "shortName": "EU AI Act",
+  "type": "FRAMEWORK",
+  "category": "Regulatory",
+  "categoryKey": "REGULATORY_LEGAL",
+  "categoryLabel": "Verbindliche KI-Gesetze & Regulatorik",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "CRITICAL_LEGAL",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Verbindliches Gesetz in allen 27 EU-Mitgliedstaaten. Zwingende Pflichten für Hochrisiko-KI, biometrische Systeme und GPAI mit Systemrisiken (Bußgelder bis 35 Mio. € / 7% Umsatz).",
+  "version": "Verordnung 2024/1689",
+  "organization": "Europäische Union",
+  "author": "Europäische Union",
+  "description": "Verbindliche EU-Verordnung mit risikobasiertem Ansatz. Für Hochrisiko-KI-Systeme (Art. 6) und GPAI mit Systemrisiken gelten strenge Pflichten für Risikomanagement, Daten-Governance, technische Dokumentation, Logging, menschliche Aufsicht und Cybersicherheit.",
+  "badgeColor": "amber",
+  "totalControlsCount": 45,
+  "officialUrl": "https://artificialintelligenceact.eu/",
+  "reviewStatus": "UNREVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Initialer Standard-Import. Zwingend: Freigabe durch Lead Auditor vor Konformitätsbewertung erforderlich.",
+  "isActive": true,
+  "importedAt": "2026-09-10T07:02:47.402Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 15",
+        "Article 9",
+        "Article 14"
+      ],
+      "controlTitles": [
+        "Accuracy, robustness and cybersecurity",
+        "Risk management system",
+        "Human oversight"
+      ],
+      "requirementSummary": "High-risk AI systems must be resilient against vulnerabilities leading to exploitation of AI-specific assets, specifically prompt injection, adversarial examples, and data poisoning.",
+      "auditQuestion": "Has a certified cybersecurity assessment proven resilience against prompt injection attempts and model manipulation?",
+      "recommendedMitigation": "Implement technical documentation verifying adversarial resilience benchmarks and fallback safe states under attack."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 10",
+        "Article 12",
+        "Article 53"
+      ],
+      "controlTitles": [
+        "Data and data governance",
+        "Record-keeping & logging",
+        "GPAI copyright and confidentiality"
+      ],
+      "requirementSummary": "Strict data governance obligations requiring data minimization, privacy compliance (GDPR alignment), and prevention of unauthorized personal data disclosure.",
+      "auditQuestion": "Does the system prevent personal data re-identification or leakage during inference output generation?",
+      "recommendedMitigation": "Enforce real-time output DLP inspection and cryptographic data isolation between user sessions."
+    },
+    "risk-supply-chain": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 53",
+        "Article 55",
+        "Article 25"
+      ],
+      "controlTitles": [
+        "Obligations for GPAI model providers",
+        "Cooperation along the AI value chain",
+        "Responsibilities of downstream deployers"
+      ],
+      "requirementSummary": "General-purpose AI (GPAI) model providers must publish technical documentation, copyright summaries, and facilitate compliance for downstream deployers.",
+      "auditQuestion": "Are downstream integration risks and model card specifications fully documented in the technical file?",
+      "recommendedMitigation": "Validate model provider documentation compliance before integrating GPAI endpoints."
+    },
+    "risk-data-model-poisoning": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 10",
+        "Article 15"
+      ],
+      "controlTitles": [
+        "Data governance",
+        "Cybersecurity against poisoning"
+      ],
+      "requirementSummary": "Training, validation and testing datasets must be subject to appropriate data governance practices.",
+      "auditQuestion": "Has dataset validation been conducted to identify and eliminate potential biases and poisoned samples?",
+      "recommendedMitigation": "Document data curation methodologies and conduct baseline safety benchmarks."
+    },
+    "risk-improper-output-handling": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 15",
+        "Article 14"
+      ],
+      "controlTitles": [
+        "Cybersecurity & system resilience",
+        "Human oversight of output effects"
+      ],
+      "requirementSummary": "Requires high-risk AI systems to prevent unintended outputs from triggering security failures in connected systems.",
+      "auditQuestion": "Are output verification mechanisms in place to prevent automated execution of unsafe commands?",
+      "recommendedMitigation": "Integrate automated output safety classifiers and human confirmation gates."
+    },
+    "risk-excessive-agency": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 14",
+        "Article 15"
+      ],
+      "controlTitles": [
+        "Human oversight (Article 14 mandatory)",
+        "Robustness against autonomous harms"
+      ],
+      "requirementSummary": "Article 14 legally mandates human oversight enabling operators to understand capacities and override or stop the system at any time.",
+      "auditQuestion": "Is the system designed to enable real-time human intervention before irreversible high-impact actions are executed?",
+      "recommendedMitigation": "Implement dual-authorization workflows and real-time execution audit dashboards."
+    },
+    "risk-system-prompt-leakage": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "COMPENSATING",
+      "controlIds": [
+        "Article 13",
+        "Article 53"
+      ],
+      "controlTitles": [
+        "Transparency requirements",
+        "GPAI trade secret protection"
+      ],
+      "requirementSummary": "Mandates transparency while explicitly protecting confidential commercial information and trade secrets from forced disclosure.",
+      "auditQuestion": "Does the system balance transparency obligations without exposing internal confidential system instructions?",
+      "recommendedMitigation": "Separate public transparency documentation from internal operational instruction blocks.",
+      "gapExplanation": "EU AI Act emphasizes transparency to users rather than preventing prompt reverse-engineering attacks."
+    },
+    "risk-vector-rag-weakness": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 10",
+        "Article 15"
+      ],
+      "controlTitles": [
+        "Data governance in retrieval pipelines",
+        "Cybersecurity of RAG architecture"
+      ],
+      "requirementSummary": "Mandates data governance, bias prevention, and cybersecurity protections across all datasets used for retrieval-augmented generation.",
+      "auditQuestion": "Does the RAG pipeline prevent unauthorized personal data retrieval and ensure data accuracy in retrieved contexts?",
+      "recommendedMitigation": "Implement cross-encoder rerankers and strict document authorization filters before passing context to LLM."
+    },
+    "risk-misinformation-hallucination": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 13",
+        "Article 15"
+      ],
+      "controlTitles": [
+        "Transparency & user notice",
+        "Accuracy & performance requirements"
+      ],
+      "requirementSummary": "High-risk AI systems must achieve appropriate levels of accuracy and robustness throughout their lifecycle.",
+      "auditQuestion": "Are accuracy benchmarks declared in the technical documentation and verified prior to deployment?",
+      "recommendedMitigation": "Publish model accuracy metrics and display mandatory AI interaction disclosures."
+    },
+    "risk-unbounded-consumption": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "Article 15",
+        "Article 9"
+      ],
+      "controlTitles": [
+        "Cybersecurity & resilience against DoS",
+        "Risk management system"
+      ],
+      "requirementSummary": "High-risk AI systems must be resilient against attempts by third parties to alter their use or performance through cyber attacks, including DoS.",
+      "auditQuestion": "Has stress-testing demonstrated system resilience against denial of service and resource exhaustion attacks?",
+      "recommendedMitigation": "Conduct load testing with complex recursive prompts to verify graceful degradation and quota enforcement."
+    },
+    "risk-agent-goal-hijack": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 14",
+        "Article 15"
+      ],
+      "controlTitles": [
+        "Menschliche Aufsicht bei autonomen Agenten",
+        "Cybersicherheit"
+      ],
+      "requirementSummary": "Autonome Systeme müssen für den menschlichen Operator transparent bleiben und bei Zielabweichungen notfallmäßig gestoppt werden können.",
+      "auditQuestion": "Können Operatoren abweichende Agenten-Teilpläne in Echtzeit einsehen und stoppen?",
+      "recommendedMitigation": "Visuelle Darstellung des Zielbaums und Not-Aus-Schalter (Kill Switch)."
+    },
+    "risk-multi-agent-cascade": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 15",
+        "Article 9",
+        "Article 12"
+      ],
+      "controlTitles": [
+        "Systemic resilience & cybersecurity",
+        "Cascading risk assessment",
+        "Comprehensive logging across components"
+      ],
+      "requirementSummary": "Requires high-risk AI architectures composed of multiple components to maintain end-to-end cybersecurity, prevent cascading failures, and log all inter-component interactions.",
+      "auditQuestion": "Are all inter-agent messages logged with timestamps and component IDs to enable full trace reconstruction during audits?",
+      "recommendedMitigation": "Implement distributed tracing (e.g. OpenTelemetry for AI) recording all inter-agent messages and decision provenance."
+    },
+    "risk-memory-poisoning": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 10",
+        "Article 12",
+        "Article 15"
+      ],
+      "controlTitles": [
+        "Data governance in persistent state",
+        "Logging of state modifications",
+        "Cybersecurity against persistent tampering"
+      ],
+      "requirementSummary": "Mandates strict data governance for all ongoing data collections, logging of system state changes, and protection against unauthorized data modifications.",
+      "auditQuestion": "Does the system allow users to inspect, correct, and delete personal information stored in the AI’s persistent memory (GDPR Art. 17 alignment)?",
+      "recommendedMitigation": "Provide a user-facing memory management dashboard enabling inspection and one-click erasure of stored memory records."
+    },
+    "risk-sandbox-breakout": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 15",
+        "Article 9"
+      ],
+      "controlTitles": [
+        "Cybersecurity & infrastructure resilience",
+        "Risk mitigation against technical vulnerabilities"
+      ],
+      "requirementSummary": "High-risk AI systems must be designed and developed with appropriate cybersecurity safeguards to prevent unauthorized access, tampering, or breakout.",
+      "auditQuestion": "Is the code execution environment architected to prevent lateral movement or unauthorized access to corporate networks?",
+      "recommendedMitigation": "Implement network segmentation, egress proxies, and strict resource quotas (CPU, memory, disk, network bandwidth)."
+    },
+    "risk-vector-inversion": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 10",
+        "Article 15"
+      ],
+      "controlTitles": [
+        "Data Governance",
+        "Cybersecurity"
+      ],
+      "requirementSummary": "Schutz von Trainings- und Inferenzvektoren vor unberechtigter Rekonstruktion.",
+      "auditQuestion": "Werden mathematische Inversionsangriffe im Risikomanagementplan adressiert?",
+      "recommendedMitigation": "Differential Privacy Rauschen bei geteilten Vektor-Indizes."
+    },
+    "risk-biometric-profiling": {
+      "frameworkId": "eu-ai-act",
+      "coverage": "FULL",
+      "controlIds": [
+        "Article 5",
+        "Article 6",
+        "Article 27"
+      ],
+      "controlTitles": [
+        "Verbotene Praktiken (Art. 5)",
+        "Hochrisiko-Klassifizierung",
+        "Grundrechte-Folgenabschätzung"
+      ],
+      "requirementSummary": "Zwingendes Verbot biometrischer Echtzeit-Fernidentifikation im öffentlichen Raum ohne engste Ausnahmen.",
+      "auditQuestion": "Liegt bei biometrischer Verarbeitung eine Genehmigung und CE-Zertifizierung vor?",
+      "recommendedMitigation": "Konformitätsbewertungsverfahren und zwingende FRIA-Durchführung."
+    }
+  }
+}

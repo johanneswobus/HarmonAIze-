@@ -1,0 +1,58 @@
+{
+  "id": "iso-5259",
+  "name": "ISO/IEC 5259 Data Quality for Analytics & ML",
+  "shortName": "ISO 5259 AI Data Quality",
+  "type": "FRAMEWORK",
+  "category": "Industry Standard",
+  "categoryKey": "SECTORAL_SPECIALIZED",
+  "categoryLabel": "Sektorale & Spezifische KI-Standards",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Internationaler Standard für Qualität, Repräsentativität und Vorurteilsfreiheit (Bias) von Trainings- und Evaluation-Daten in KI-Pipelines.",
+  "version": "2024 Series",
+  "organization": "ISO / IEC JTC 1/SC 42",
+  "author": "ISO / IEC JTC 1/SC 42",
+  "description": "Definiert Qualitätsdatenmodelle, Metriken und Governance-Prozesse für Daten, die zum Trainieren, Feintunen und Testen von Machine-Learning- und GenAI-Modellen verwendet werden.",
+  "badgeColor": "emerald",
+  "totalControlsCount": 26,
+  "officialUrl": "https://www.iso.org/standard/81235.html",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für ISO/IEC 5259 Data Quality for Analytics & ML.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "iso-5259",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "ISO 5259 AI Data Quality-SEC-01",
+        "ISO 5259 AI Data Quality-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach ISO 5259 AI Data Quality.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß ISO 5259 AI Data Quality implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "iso-5259",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "ISO 5259 AI Data Quality-PRIV-01",
+        "ISO 5259 AI Data Quality-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

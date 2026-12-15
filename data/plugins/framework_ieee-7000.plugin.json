@@ -1,0 +1,58 @@
+{
+  "id": "ieee-7000",
+  "name": "IEEE 7000-2021 Ethical System Design",
+  "shortName": "IEEE 7000 Ethics",
+  "type": "FRAMEWORK",
+  "category": "Industry Standard",
+  "categoryKey": "SECTORAL_SPECIALIZED",
+  "categoryLabel": "Sektorale & Spezifische KI-Standards",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Der weltweite Ingenieursstandard für systematische Berücksichtigung ethischer Werte, Transparenz und sozialer Verantwortung im KI-Systementwurf.",
+  "version": "2021 Standard",
+  "organization": "IEEE Standards Association",
+  "author": "IEEE Standards Association",
+  "description": "Definiert Prozesse für Ingenieure und Entwickler zur Identifikation, Quantifizierung und Adressierung ethischer Bedenken und Wertentscheidungen im KI-Software-Design.",
+  "badgeColor": "violet",
+  "totalControlsCount": 28,
+  "officialUrl": "https://standards.ieee.org/ieee/7000/6902/",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für IEEE 7000-2021 Ethical System Design.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "ieee-7000",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "IEEE 7000 Ethics-SEC-01",
+        "IEEE 7000 Ethics-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach IEEE 7000 Ethics.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß IEEE 7000 Ethics implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "ieee-7000",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "IEEE 7000 Ethics-PRIV-01",
+        "IEEE 7000 Ethics-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

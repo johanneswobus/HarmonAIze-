@@ -1,0 +1,278 @@
+{
+  "id": "soc2",
+  "name": "SOC 2 Typ II (Trust Services Criteria)",
+  "shortName": "SOC 2 Typ II",
+  "type": "FRAMEWORK",
+  "category": "Audit Standard",
+  "categoryKey": "GENERAL_INFOSEC",
+  "categoryLabel": "Allgemeine IT- & SaaS-Baselines",
+  "aiSpecificity": "GENERAL_INFOSEC",
+  "importanceLevel": "BASELINE_ONLY",
+  "isCoreAiStandard": false,
+  "whyItMatters": "Generischer SaaS-Sicherheitsnachweis (Sicherheit, Verfügbarkeit, Vertraulichkeit). Essentiell für allgemeine Kundenverträge, prüft jedoch KEINE originären KI-Risiken oder Prompt Injections.",
+  "version": "2022 TSC",
+  "organization": "AICPA",
+  "author": "AICPA",
+  "description": "Unabhängiger Prüfstandard zur Beurteilung von Sicherheits-, Verfügbarkeits-, Integritäts- und Vertraulichkeitskontrollen bei Dienstleistern und SaaS-Anbietern.",
+  "badgeColor": "purple",
+  "totalControlsCount": 64,
+  "officialUrl": "https://www.aicpa.org/soc",
+  "reviewStatus": "UNREVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Initialer Standard-Import. Zwingend: Freigabe durch Lead Auditor vor Konformitätsbewertung erforderlich.",
+  "isActive": true,
+  "importedAt": "2026-09-10T07:02:47.402Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "soc2",
+      "coverage": "GAP",
+      "controlIds": [
+        "CC6.1",
+        "CC6.6",
+        "CC7.1"
+      ],
+      "controlTitles": [
+        "Logical access security",
+        "Boundary protection",
+        "Vulnerability management"
+      ],
+      "requirementSummary": "Traditional SOC 2 controls inspect network boundaries, IP filters, and SQL injection but do not address natural language semantic prompt hijacking.",
+      "auditQuestion": "Are application-layer semantic injection controls documented within the system description boundaries?",
+      "recommendedMitigation": "Implement custom SOC 2 complementary user entity controls (CUEC) specifically targeting LLM input gateways.",
+      "gapExplanation": "Standard TSC criteria focus on traditional authentication and boundary firewalls, leaving natural language prompt manipulation unaddressed without custom scopes."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "soc2",
+      "coverage": "FULL",
+      "controlIds": [
+        "C1.1",
+        "C1.2",
+        "P1.1",
+        "P3.1"
+      ],
+      "controlTitles": [
+        "Confidentiality commitments",
+        "Data disposal & retention",
+        "Privacy notice",
+        "Access limitations on PII"
+      ],
+      "requirementSummary": "Requires confidential information and personal data to be protected against unauthorized disclosure across all data processing phases.",
+      "auditQuestion": "Do access logs demonstrate that customer data processed by AI models is segregated and not accessible by unauthorized tenants?",
+      "recommendedMitigation": "Tenant isolation at the vector database index level and automated encryption of context caches."
+    },
+    "risk-supply-chain": {
+      "frameworkId": "soc2",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "CC9.2",
+        "CC3.2"
+      ],
+      "controlTitles": [
+        "Vendor & third-party risk management",
+        "Risk assessment of third parties"
+      ],
+      "requirementSummary": "Evaluates general vendor SOC 2 reports and third-party risk management, but rarely inspects model weights or pickle deserialization vectors.",
+      "auditQuestion": "Do third-party AI API providers maintain verified SOC 2 Type II or ISO 27001 certifications?",
+      "recommendedMitigation": "Supplement standard vendor assessments with AI-specific vulnerability scans and AIBOM tracking.",
+      "gapExplanation": "Standard SOC 2 vendor reviews do not cover open-source model weight integrity (e.g., malicious safetensors vs pickle payloads)."
+    },
+    "risk-data-model-poisoning": {
+      "frameworkId": "soc2",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "PI1.1",
+        "PI1.2",
+        "CC7.2"
+      ],
+      "controlTitles": [
+        "Processing integrity of inputs",
+        "Data validation procedures",
+        "Security monitoring"
+      ],
+      "requirementSummary": "Focuses on ensuring data processing completeness and accuracy, but lacks ML-specific backdoor detection criteria.",
+      "auditQuestion": "Are automated integrity checks implemented on batch data pipelines prior to database ingestion?",
+      "recommendedMitigation": "Implement automated schema validation and statistical data distribution assertions.",
+      "gapExplanation": "Processing integrity criteria cover database corruption and transmission errors, not subtle semantic backdoor injections."
+    },
+    "risk-improper-output-handling": {
+      "frameworkId": "soc2",
+      "coverage": "FULL",
+      "controlIds": [
+        "CC6.6",
+        "CC7.1",
+        "PI1.4"
+      ],
+      "controlTitles": [
+        "Boundary protection",
+        "Vulnerability management",
+        "Output processing integrity"
+      ],
+      "requirementSummary": "Requires controls preventing untrusted inputs/outputs from exploiting application vulnerabilities (XSS, injection).",
+      "auditQuestion": "Do application vulnerability scans verify that generative outputs are escaped before rendering in user browsers?",
+      "recommendedMitigation": "Enforce Content Security Policy (CSP) headers and automated static code analysis for output rendering."
+    },
+    "risk-excessive-agency": {
+      "frameworkId": "soc2",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "CC6.1",
+        "CC6.3",
+        "CC6.8"
+      ],
+      "controlTitles": [
+        "Principle of least privilege",
+        "Access role assignments",
+        "Prevention of unauthorized actions"
+      ],
+      "requirementSummary": "Enforces least privilege and role-based access control, but traditionally applied to human users rather than dynamic agent tool scopes.",
+      "auditQuestion": "Are service accounts utilized by AI agents restricted to minimum necessary database/API scopes?",
+      "recommendedMitigation": "Issue ephemeral, scoped tokens to agents rather than permanent administrative credentials.",
+      "gapExplanation": "SOC 2 requires least privilege, but does not natively evaluate autonomous LLM multi-step tool reasoning or execution loops."
+    },
+    "risk-system-prompt-leakage": {
+      "frameworkId": "soc2",
+      "coverage": "GAP",
+      "controlIds": [
+        "C1.1",
+        "CC6.1"
+      ],
+      "controlTitles": [
+        "Confidentiality commitments",
+        "Access boundaries"
+      ],
+      "requirementSummary": "Traditional confidentiality controls protect databases and file servers but do not inspect model response streams for prompt extraction.",
+      "auditQuestion": "Are system prompt templates stored in access-controlled repositories with restricted engineer access?",
+      "recommendedMitigation": "Store system prompts in encrypted configuration vaults and monitor prompt changes in CI/CD.",
+      "gapExplanation": "SOC 2 focuses on access to stored files, not runtime conversational extraction via natural language prompts."
+    },
+    "risk-vector-rag-weakness": {
+      "frameworkId": "soc2",
+      "coverage": "FULL",
+      "controlIds": [
+        "CC6.1",
+        "CC6.3",
+        "CC6.6",
+        "C1.1"
+      ],
+      "controlTitles": [
+        "Logical access control",
+        "Multi-tenant segregation",
+        "Boundary protection",
+        "Confidentiality"
+      ],
+      "requirementSummary": "Requires multi-tenant data segregation, access control, and encryption in transit/at rest for all data stores, including vector DBs.",
+      "auditQuestion": "Are vector database queries strictly filtered by the authenticated user’s tenant ID to prevent cross-tenant leakage?",
+      "recommendedMitigation": "Enforce mandatory metadata filtering in vector queries validated by backend service layer."
+    },
+    "risk-misinformation-hallucination": {
+      "frameworkId": "soc2",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "PI1.1",
+        "PI1.3",
+        "PI1.5"
+      ],
+      "controlTitles": [
+        "Processing integrity of outputs",
+        "Accuracy of reporting",
+        "Error correction procedures"
+      ],
+      "requirementSummary": "Processing integrity criteria require systems to perform operations completely, accurately, and without error.",
+      "auditQuestion": "Are automated reconciliation controls implemented to detect processing errors or corrupted model outputs?",
+      "recommendedMitigation": "Implement automated sanity checks and consistency scoring before committing transactions based on LLM output.",
+      "gapExplanation": "SOC 2 processing integrity assumes deterministic computation; probabilistic generative hallucinations require specialized AI testing frameworks."
+    },
+    "risk-unbounded-consumption": {
+      "frameworkId": "soc2",
+      "coverage": "FULL",
+      "controlIds": [
+        "A1.1",
+        "A1.2",
+        "A1.3",
+        "CC7.1"
+      ],
+      "controlTitles": [
+        "Availability commitments",
+        "Capacity planning & management",
+        "Environmental & resource protection",
+        "Monitoring"
+      ],
+      "requirementSummary": "Core Availability criteria requiring capacity planning, DDoS mitigation, quota management, and real-time infrastructure alerting.",
+      "auditQuestion": "Are threshold alerts configured to notify operations before GPU/CPU utilization or API quotas are exhausted?",
+      "recommendedMitigation": "Implement cloud billing alerts, auto-scaling thresholds, and WAF rate-limiting rules."
+    },
+    "risk-agent-goal-hijack": {
+      "frameworkId": "soc2",
+      "coverage": "GAP",
+      "controlIds": [
+        "CC6.1",
+        "CC7.2"
+      ],
+      "controlTitles": [
+        "Logical access",
+        "Security monitoring"
+      ],
+      "requirementSummary": "Monitors system logs and enforces access controls, but has no concept of autonomous goal trees or agentic planning loops.",
+      "auditQuestion": "Are agent execution logs captured in centralized SIEM systems for forensic review?",
+      "recommendedMitigation": "Stream structured agent reasoning traces and tool execution events into centralized security logging.",
+      "gapExplanation": "Standard SOC 2 auditing does not evaluate agentic planning algorithms or autonomous goal divergence vulnerabilities."
+    },
+    "risk-multi-agent-cascade": {
+      "frameworkId": "soc2",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "CC6.6",
+        "CC6.7",
+        "CC7.2"
+      ],
+      "controlTitles": [
+        "Boundary protection between components",
+        "Data transmission encryption",
+        "Security event monitoring"
+      ],
+      "requirementSummary": "Requires encryption in transit and boundary protection between internal application tiers and microservices.",
+      "auditQuestion": "Is all inter-agent traffic encrypted in transit using TLS 1.3 with mutual authentication?",
+      "recommendedMitigation": "Deploy service mesh with mTLS and per-agent identity tokens.",
+      "gapExplanation": "SOC 2 validates network transport encryption and boundary segmentation, not semantic message trust or persona masquerading."
+    },
+    "risk-memory-poisoning": {
+      "frameworkId": "soc2",
+      "coverage": "FULL",
+      "controlIds": [
+        "CC6.1",
+        "CC6.3",
+        "CC6.6",
+        "C1.2"
+      ],
+      "controlTitles": [
+        "Access control on persistent stores",
+        "Segregation of memory data",
+        "Boundary protection",
+        "Data disposal"
+      ],
+      "requirementSummary": "Requires customer data stored in persistent repositories to be segregated by tenant, access-controlled, and purgeable upon request.",
+      "auditQuestion": "Is persistent agent memory strictly partitioned by user/tenant ID with cryptographic separation?",
+      "recommendedMitigation": "Store memory vectors in tenant-partitioned database tables with automated TTL expiration."
+    },
+    "risk-sandbox-breakout": {
+      "frameworkId": "soc2",
+      "coverage": "FULL",
+      "controlIds": [
+        "CC6.1",
+        "CC6.6",
+        "CC6.8",
+        "CC7.1"
+      ],
+      "controlTitles": [
+        "Logical boundary protection",
+        "Network perimeter isolation",
+        "Malicious code execution prevention",
+        "Infrastructure monitoring"
+      ],
+      "requirementSummary": "Requires boundary protection, network segmentation, and virtualization controls preventing unauthorized code execution from compromising the host.",
+      "auditQuestion": "Are code interpreter containers isolated from the internal production network and restricted from accessing cloud metadata services (169.254.169.254)?",
+      "recommendedMitigation": "Block 169.254.169.254 in iptables, enforce IMDSv2 with hop limit 1, and run containers with read-only root filesystems."
+    }
+  }
+}

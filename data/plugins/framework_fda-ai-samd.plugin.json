@@ -1,0 +1,58 @@
+{
+  "id": "fda-ai-samd",
+  "name": "FDA AI/ML Software as a Medical Device (SaMD)",
+  "shortName": "FDA Medical AI",
+  "type": "FRAMEWORK",
+  "category": "Regulatory",
+  "categoryKey": "SECTORAL_SPECIALIZED",
+  "categoryLabel": "Sektorale & Spezifische KI-Standards",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "CRITICAL_LEGAL",
+  "isCoreAiStandard": false,
+  "whyItMatters": "Verbindliche FDA-Regulierungsanforderungen für adaptive und lernende KI-Systeme in Medizintechnik, Diagnostik und Patientensicherheit.",
+  "version": "2024 Action Plan",
+  "organization": "US FDA (Food and Drug Administration)",
+  "author": "US FDA (Food and Drug Administration)",
+  "description": "Regulierungsrahmen der FDA für KI-basierte Medizinprodukte. Verlangt Predetermined Change Control Plans (PCCP), Good Machine Learning Practice (GMLP) und klinische Validerung.",
+  "badgeColor": "rose",
+  "totalControlsCount": 32,
+  "officialUrl": "https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-software-medical-device",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für FDA AI/ML Software as a Medical Device (SaMD).",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "fda-ai-samd",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "FDA Medical AI-SEC-01",
+        "FDA Medical AI-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach FDA Medical AI.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß FDA Medical AI implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "fda-ai-samd",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "FDA Medical AI-PRIV-01",
+        "FDA Medical AI-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

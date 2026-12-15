@@ -1,0 +1,58 @@
+{
+  "id": "singapore-imda-ai",
+  "name": "Singapore Model AI Governance Framework for GenAI",
+  "shortName": "Singapore AI Verify",
+  "type": "FRAMEWORK",
+  "category": "Governance",
+  "categoryKey": "MANAGEMENT_GOVERNANCE",
+  "categoryLabel": "Zertifizierbare KI-Governance & AIMS",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Pragmatischer asiatisch-pazifischer KI-Governance-Standard mit direktem Open-Source Testing Toolkit (AI Verify) für GenAI-Anwendungen.",
+  "version": "2024 GenAI Edition",
+  "organization": "Singapore IMDA & AI Verify Foundation",
+  "author": "Singapore IMDA & AI Verify Foundation",
+  "description": "Governance-Framework der Infocomm Media Development Authority Singapurs für Generative KI. Bietet 9 Dimensionen wie Content Provenance, Alignment und Testing.",
+  "badgeColor": "emerald",
+  "totalControlsCount": 29,
+  "officialUrl": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2024/model-ai-governance-framework-for-generative-ai",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für Singapore Model AI Governance Framework for GenAI.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "singapore-imda-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "Singapore AI Verify-SEC-01",
+        "Singapore AI Verify-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach Singapore AI Verify.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß Singapore AI Verify implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "singapore-imda-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "Singapore AI Verify-PRIV-01",
+        "Singapore AI Verify-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

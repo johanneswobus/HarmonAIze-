@@ -1,0 +1,71 @@
+{
+  "id": "bsi-aic4",
+  "name": "BSI AIC4 Kriterienkatalog (Cloud AI Compliance)",
+  "shortName": "BSI AIC4",
+  "type": "FRAMEWORK",
+  "category": "Regulatory",
+  "categoryKey": "REGULATORY_LEGAL",
+  "categoryLabel": "Verbindliche KI-Gesetze & Regulatorik",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "CRITICAL_LEGAL",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Der offizielle deutsche und europäische Prüfkatalog für sichere, vertrauenswürdige KI-Cloud-Dienste. Maßstab für deutsche Behörden, KRITIS-Betreiber und regulierte Branchen.",
+  "version": "2023 / 2024 Edition",
+  "organization": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+  "author": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+  "description": "Deutscher Kriterienkatalog zur Prüfung der Sicherheit von KI-Diensten über deren gesamten Lebenszyklus. Definiert Kriterien für Robustheit, Erklärbarkeit, Datenqualität und Bias-Minimierung.",
+  "badgeColor": "emerald",
+  "totalControlsCount": 36,
+  "officialUrl": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/AIC4/aic4_node.html",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Security Auditor",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Offizieller BSI Kriterienkatalog für vertrauenswürdige KI in Cloud-Diensten.",
+  "isActive": true,
+  "importedAt": "2026-09-10T08:00:00.000Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "bsi-aic4",
+      "coverage": "FULL",
+      "controlIds": [
+        "ROB-01",
+        "SEC-02"
+      ],
+      "controlTitles": [
+        "Robustheit gegen perturbierte Eingaben",
+        "Schnittstellensicherheit"
+      ],
+      "requirementSummary": "Der Kriterienkatalog des BSI fordert deterministische Schutzfilter und dokumentierte Robustheitstests gegen Eingabemanipulationen.",
+      "auditQuestion": "Werden Eingaben vor der Weiterleitung an das Modell deterministisch auf schädliche Muster und Ausreißer geprüft?",
+      "recommendedMitigation": "Vorschaltung von Guardrail-Proxies und Anomalie-Detektoren in der Cloud-Inferenz-Pipeline."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "bsi-aic4",
+      "coverage": "FULL",
+      "controlIds": [
+        "DAT-01",
+        "DAT-03"
+      ],
+      "controlTitles": [
+        "Datenschutz und Vertraulichkeit",
+        "Datenlöschkonzept"
+      ],
+      "requirementSummary": "Verlangt Nachweise über die datenschutzkonforme Verarbeitung von Trainings- und Inferenzdaten in Cloud-Diensten.",
+      "auditQuestion": "Liegt ein formelles Datenflussdiagramm mit Klassifizierung der Vertraulichkeitsstufen vor?",
+      "recommendedMitigation": "Dokumentation aller Datenspeicherorte und automatisierte Löschfristen."
+    },
+    "risk-mcp-server-injection": {
+      "frameworkId": "bsi-aic4",
+      "coverage": "FULL",
+      "controlIds": [
+        "SEC-04"
+      ],
+      "controlTitles": [
+        "Sichere Schnittstellenintegration"
+      ],
+      "requirementSummary": "BSI-Kriterien für die Einbindung externer Erweiterungsmodule in KI-Cloud-Dienste.",
+      "auditQuestion": "Liegen Freigabenachweise für alle angebundenen MCP-Schnittstellen vor?",
+      "recommendedMitigation": "Zentrales MCP-Registry-Management mit statischer Code-Analyse."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "enisa-ai-sec",
+  "name": "ENISA AI Cybersecurity & Cyber Resilience Act",
+  "shortName": "ENISA AI / CRA",
+  "type": "FRAMEWORK",
+  "category": "Regulatory",
+  "categoryKey": "SECTORAL_SPECIALIZED",
+  "categoryLabel": "Sektorale & Spezifische KI-Standards",
+  "aiSpecificity": "AI_ADAPTED",
+  "importanceLevel": "CRITICAL_LEGAL",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Anforderungen der europäischen Cybersicherheitsbehörde ENISA zur Härtung von KI-Produkten gemäß Cyber Resilience Act (CRA) und NIS2 Directive.",
+  "version": "2024 Framework",
+  "organization": "ENISA (EU Cybersecurity Agency)",
+  "author": "ENISA (EU Cybersecurity Agency)",
+  "description": "Leitfaden für Cybersicherheit im gesamten KI-Lebenszyklus. Adressiert Hardware-Verankerung, Modell-Integrität, Supply-Chain-Sicherheit und Incident Reporting.",
+  "badgeColor": "blue",
+  "totalControlsCount": 34,
+  "officialUrl": "https://www.enisa.europa.eu/topics/cybersecurity-education/artificial-intelligence",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für ENISA AI Cybersecurity & Cyber Resilience Act.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "enisa-ai-sec",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "ENISA AI / CRA-SEC-01",
+        "ENISA AI / CRA-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach ENISA AI / CRA.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß ENISA AI / CRA implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "enisa-ai-sec",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "ENISA AI / CRA-PRIV-01",
+        "ENISA AI / CRA-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

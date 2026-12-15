@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "1.0.0-aibom-eu-annex4",
+  "id": "mein-ki-projekt",
+  "name": "Mein KI-System (Beispiel-Schablone)",
+  "version": "1.0.0",
+  "tagline": "Kurze prägnante Zusammenfassung der KI-Funktionalität",
+  "category": "GENERATIVE_LLM_RAG",
+  "intendedPurpose": "Genaue Beschreibung des Einsatzzwecks: Wer nutzt das System, in welchem Kontext und für welche Aufgaben? (EU AI Act Anhang IV Abschnitt 1a)",
+  "operationalDomain": "z.B. Kundenservice, Dokumentenanalyse, Barrierefreiheit, Medienforensik",
+  "deploymentModel": "CLOUD_SAAS",
+  "technicalSpecs": {
+    "modelArchitecture": "z.B. LLaMA-3 70B Quantized mit LangChain RAG & Milvus Vector DB",
+    "inputModality": [
+      "Benutzereingaben (Text-Prompts)",
+      "Hochgeladene PDF-Dokumente"
+    ],
+    "outputType": "Generierte Antworten, Zitate und Zusammenfassungen",
+    "isBiometricProcessing": false,
+    "hasRemoteIdentification": false,
+    "processesSensitiveData": false,
+    "syntheticMediaInvolved": false
+  },
+  "declaredControls": {
+    "hasHumanInTheLoop": true,
+    "humanOversightMechanism": "Mitarbeiter prüft und bestätigt Antworten vor Weiterleitung an Endkunden",
+    "hasContinuousLogging": true,
+    "loggingRetentionDays": 180,
+    "hasAdversarialDefense": true,
+    "adversarialTechniques": "Eingangsfilter gegen Prompt Injection und Output-Validation",
+    "hasBiasTesting": true,
+    "biasMetricsReported": "Testbericht gegen demografische Testdatensätze dokumentiert",
+    "hasC2PASupport": false,
+    "hasEmergencyStop": true,
+    "hasDlpPiiScrubbing": true
+  },
+  "knownLimitations": [
+    "Gelegentliche Halluzinationen bei seltenen Fachfragen ohne RAG-Treffer",
+    "Maximale Kontextlänge auf 8192 Token begrenzt"
+  ],
+  "falsePositiveImpact": "Falschauskunft im Support; Risiko wird durch menschliche Freigabe abgefedert."
+}

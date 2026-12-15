@@ -1,0 +1,188 @@
+{
+  "id": "owasp-agentic",
+  "name": "OWASP Top 10 for AI Agents & Autonomous Tools",
+  "shortName": "OWASP AI Agents",
+  "type": "FRAMEWORK",
+  "category": "Industry Standard",
+  "categoryKey": "TECHNICAL_SECURITY",
+  "categoryLabel": "Technische KI-Sicherheit & AppSec",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "TECHNICAL_DEFENSE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Zukunftsweisender Standard für autonome KI-Agenten, Tool-Execution, Model Context Protocol (MCP) Schnittstellen und unkontrollierte Nebeneffekte.",
+  "version": "2026 Edition",
+  "organization": "OWASP Foundation",
+  "author": "OWASP Foundation",
+  "description": "Spezifischer Sicherheitsleitfaden für autonome Multi-Agenten-Systeme, Tool-Calling, Privilegien-Eskalation und automatisierte Systeminteraktionen.",
+  "badgeColor": "teal",
+  "totalControlsCount": 10,
+  "officialUrl": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Security Auditor",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "De-facto Standard für autonome Agenten & MCP Tool-Execution Security.",
+  "isActive": true,
+  "importedAt": "2026-09-10T08:00:00.000Z",
+  "mappings": {
+    "risk-excessive-agency": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT01:2026",
+        "AGENT06:2026"
+      ],
+      "controlTitles": [
+        "Excessive Agency",
+        "Tool Permission Boundaries"
+      ],
+      "requirementSummary": "Strikte Begrenzung von Schreibrechten für autonome Agentenwerkzeuge und zwingende 2-Personen-Freigabe.",
+      "auditQuestion": "Werden potenziell schädigende Tool-Calls durch ein vorgeschaltetes Policy-Gateway autorisiert?",
+      "recommendedMitigation": "Policy-as-Code Kontrollen und kurzlebige Tokens für Tool-Aufrufe."
+    },
+    "risk-insecure-plugin": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT04:2026",
+        "AGENT07:2026"
+      ],
+      "controlTitles": [
+        "Insecure MCP Protocol Integration",
+        "Least Privilege Token Scoping"
+      ],
+      "requirementSummary": "Konnektoren und MCP-Server müssen auf minimal notwendige Lese-Rechte limitiert sein.",
+      "auditQuestion": "Verfügen Agenten-Tools über kurzlebige und rollenbasierte Zugriffstoken?",
+      "recommendedMitigation": "Kurzlebige JWTs und deterministische Schema-Validierung für alle Tool-Parameter."
+    },
+    "risk-agent-goal-hijack": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT01:2026"
+      ],
+      "controlTitles": [
+        "Subversion of Agentic Planning & Goal Hijacking"
+      ],
+      "requirementSummary": "Schutz von planenden KI-Agenten vor Manipulation des übergeordneten Ziel-Stacks durch unbereinigte Zwischendaten.",
+      "auditQuestion": "Ist das primäre Wurzelziel (Root Goal) in einem unveränderlichen Speicherbereich geschützt?",
+      "recommendedMitigation": "Einsatz eines Supervisor-Agenten zur Validierung jedes Planungsschritts gegen das unveränderliche Primärziel."
+    },
+    "risk-multi-agent-cascade": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT02:2026"
+      ],
+      "controlTitles": [
+        "Multi-Agent Cascading Infection & Trust Exploitation"
+      ],
+      "requirementSummary": "Zero-Trust-Architektur für Schwarm- und Multi-Agenten-Systeme.",
+      "auditQuestion": "Werden Nachrichten zwischen Agenten kryptografisch signiert und vor Ausführung unabhängig validiert?",
+      "recommendedMitigation": "mTLS-Verschlüsselung und JWT-Signaturen für alle Inter-Agenten-Aufrufe."
+    },
+    "risk-memory-poisoning": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT03:2026"
+      ],
+      "controlTitles": [
+        "Episodic & Long-Term Memory Poisoning"
+      ],
+      "requirementSummary": "Schutz des episodischen und semantischen Langzeitgedächtnisses von Agenten vor persistenten Injection-Angriffen.",
+      "auditQuestion": "Werden neue Fakten vor der Übernahme ins Langzeitgedächtnis durch Sicherheitsguardrails validiert?",
+      "recommendedMitigation": "Revisionssichere Speicher-Audit-Logs und Rollback-Möglichkeit für Gedächtniseinträge."
+    },
+    "risk-sandbox-breakout": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT04:2026"
+      ],
+      "controlTitles": [
+        "Sandbox Breakout & Host Escape"
+      ],
+      "requirementSummary": "Vollständige Isolierung von Code-Interpretern und Bash-Tools auf MicroVM-Ebene.",
+      "auditQuestion": "Werden generierte Skripte in flüchtigen MicroVMs (gVisor/Firecracker) ohne Zugriff auf den Host oder Cloud-Metadaten ausgeführt?",
+      "recommendedMitigation": "Blockade des Zugriffs auf 169.254.169.254 und schreibgeschütztes Root-Dateisystem."
+    },
+    "risk-mcp-server-injection": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT05:2026"
+      ],
+      "controlTitles": [
+        "Model Context Protocol (MCP) Security & Tool Server Verification"
+      ],
+      "requirementSummary": "Signaturprüfung und Whitelisting für MCP-Server zur Abwehr manipulierter Tool-Definitionen.",
+      "auditQuestion": "Werden MCP-Server-Plugins kryptografisch verifiziert und auf verdächtige Netzwerkverbindungen überwacht?",
+      "recommendedMitigation": "Egress-Firewall für MCP-Instanzen und Vorab-Validierung von Tool-Beschreibungen."
+    },
+    "risk-agent-unbounded-privilege": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT06:2026"
+      ],
+      "controlTitles": [
+        "Least Privilege & Tool Authorization Scoping"
+      ],
+      "requirementSummary": "Vergabe minimaler, kurzlebiger Tokens statt statischer Admin-Schlüssel für Agenten-Tools.",
+      "auditQuestion": "Nutzen Agenten aufgabenspezifische, kurzlebige OAuth-Tokens mit strikter Scope-Begrenzung?",
+      "recommendedMitigation": "Just-in-Time (JIT) Token-Generierung und Step-Up-Auth für destruktive Aktionen."
+    },
+    "risk-agent-wallet-drain": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT07:2026"
+      ],
+      "controlTitles": [
+        "Cost Exhaustion & Financial Wallet Drain"
+      ],
+      "requirementSummary": "Harte Budgetgrenzen und Loop-Erkennung zur Vermeidung exorbitanter Cloud- und API-Kosten.",
+      "auditQuestion": "Existieren automatisierte Ausgaben-Caps und maximale Schrittgrenzen (z.B. max. 10 Tool-Steps)?",
+      "recommendedMitigation": "Circuit Breaker bei Kostenanomalien und Transaktions-Limits."
+    },
+    "risk-agent-identity-escalation": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT08:2026"
+      ],
+      "controlTitles": [
+        "Inter-Agent Authentication & Persona Spoofing Prevention"
+      ],
+      "requirementSummary": "Kryptografische Identitäten für alle Agenten-Knoten zur Verhinderung von Rollen-Fälschung.",
+      "auditQuestion": "Werden Agenten-Identitäten über SPIFFE/SPIRE oder signierte JWTs authentifiziert?",
+      "recommendedMitigation": "Zentrales Identity- & Access-Management für autonome Software-Akteure."
+    },
+    "risk-agent-recursive-loop": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT09:2026"
+      ],
+      "controlTitles": [
+        "Recursive Delegation Loop Prevention"
+      ],
+      "requirementSummary": "Distributed Tracing und Hop-Limits zur Verhinderung zirkulärer Delegationsketten.",
+      "auditQuestion": "Wird jede Agenten-Delegation mit einer globalen Trace-ID und einem dekrementierenden Hop-Counter versehen?",
+      "recommendedMitigation": "OpenTelemetry Trace Propagation mit max. Hop-Limit (z.B. 5 Hops)."
+    },
+    "risk-agent-covert-egress": {
+      "frameworkId": "owasp-agentic",
+      "coverage": "FULL",
+      "controlIds": [
+        "AGENT10:2026"
+      ],
+      "controlTitles": [
+        "Covert Egress & C2 Exfiltration via Tools"
+      ],
+      "requirementSummary": "Strikte Überwachung und Filterung ausgehender Parameter in Such- und Webhook-Werkzeugen.",
+      "auditQuestion": "Werden Tool-Aufruf-Parameter auf Base64-exfiltrierte Daten oder sensible PII gescannt?",
+      "recommendedMitigation": "Egress-Proxy mit Entropie- und PII-Filterung für alle ausgehenden Web-Aufrufe."
+    }
+  }
+}

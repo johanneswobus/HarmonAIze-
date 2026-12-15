@@ -1,0 +1,58 @@
+{
+  "id": "oecd-ai-principles",
+  "name": "OECD AI Principles & Classification System",
+  "shortName": "OECD AI Principles",
+  "type": "FRAMEWORK",
+  "category": "Governance",
+  "categoryKey": "MANAGEMENT_GOVERNANCE",
+  "categoryLabel": "Zertifizierbare KI-Governance & AIMS",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Von über 40 Staaten unterzeichneter globaler Leitstandard für inklusives Wachstum, Transparenz, Sicherheit und Rechenschaftspflicht von KI-Systemen.",
+  "version": "2024 Revised Principles",
+  "organization": "OECD (Organisation for Economic Co-operation and Development)",
+  "author": "OECD (Organisation for Economic Co-operation and Development)",
+  "description": "Weltweiter Referenzrahmen der OECD mit 5 wertbasierten Prinzipien und 5 Empfehlungen für staatliche und unternehmerische KI-Governance.",
+  "badgeColor": "blue",
+  "totalControlsCount": 25,
+  "officialUrl": "https://oecd.ai/en/ai-principles",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für OECD AI Principles & Classification System.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "oecd-ai-principles",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "OECD AI Principles-SEC-01",
+        "OECD AI Principles-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach OECD AI Principles.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß OECD AI Principles implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "oecd-ai-principles",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "OECD AI Principles-PRIV-01",
+        "OECD AI Principles-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

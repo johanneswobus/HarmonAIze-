@@ -1,0 +1,252 @@
+{
+  "id": "nist-ai-rmf",
+  "name": "NIST AI Risk Management Framework (AI RMF 1.0)",
+  "shortName": "NIST AI RMF 1.0",
+  "type": "FRAMEWORK",
+  "category": "Governance",
+  "categoryKey": "MANAGEMENT_GOVERNANCE",
+  "categoryLabel": "Zertifizierbare KI-Governance & AIMS",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Der führende US-Standard für Trustworthy AI (Govern, Map, Measure, Manage). Essentiell für US-Bundesbehörden, US-Unternehmenskunden und globale Expansion.",
+  "version": "1.0 (NIST SP 1270)",
+  "organization": "NIST (US Dept of Commerce)",
+  "author": "NIST (US Dept of Commerce)",
+  "description": "Leitfaden des US-amerikanischen NIST zur Steuerung von Risiken bei Konzeption, Entwicklung, Bereitstellung und Evaluierung vertrauenswürdiger KI-Systeme.",
+  "badgeColor": "blue",
+  "totalControlsCount": 72,
+  "officialUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "reviewStatus": "UNREVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Initialer Standard-Import. Zwingend: Freigabe durch Lead Auditor vor Konformitätsbewertung erforderlich.",
+  "isActive": true,
+  "importedAt": "2026-09-10T07:02:47.384Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MANAGE 2.4",
+        "MEASURE 2.11",
+        "MAP 1.5"
+      ],
+      "controlTitles": [
+        "Mechanisms to address emergent risks",
+        "System robustness and adversarial testing",
+        "Risk identification for input context"
+      ],
+      "requirementSummary": "Identify, track, and mitigate emergent input manipulation vectors through continuous red-teaming, adversarial stress-testing, and automated runtime guardrails.",
+      "auditQuestion": "Does the organization conduct ongoing red-teaming against direct/indirect prompt injection and enforce runtime input evaluation?",
+      "recommendedMitigation": "Deploy input firewalls (e.g., NeMo Guardrails / Llama Guard) and dual-model quarantine evaluation pipelines before invoking internal systems."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MANAGE 1.3",
+        "MAP 3.2",
+        "MEASURE 2.5"
+      ],
+      "controlTitles": [
+        "Privacy risk mitigation",
+        "Data provenance and sensitivity mapping",
+        "Privacy enhancement validation"
+      ],
+      "requirementSummary": "Identify data sensitivity levels across the AI lifecycle; implement privacy-preserving ML techniques and verify unmemorized PII boundaries.",
+      "auditQuestion": "Are RAG retrieval pipelines configured with tenant-level authorization and automated PII scrubbing?",
+      "recommendedMitigation": "Deploy Presidio/DLP tokenization before vector indexing and differential privacy bounds."
+    },
+    "risk-supply-chain": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "GOVERN 2.2",
+        "MAP 1.4",
+        "MANAGE 1.2"
+      ],
+      "controlTitles": [
+        "Third-party AI risk governance",
+        "Supply chain asset inventory",
+        "Vendor risk mitigation"
+      ],
+      "requirementSummary": "Establish accountability and rigorous due diligence for third-party foundation models, open-source weights, and external AI service providers.",
+      "auditQuestion": "Is an AI Bill of Materials (AIBOM) maintained for all foundation models, LoRA weights, and embedding libraries?",
+      "recommendedMitigation": "Require model cards, license reviews, and cryptographic hash verification on all model weight artifacts."
+    },
+    "risk-data-model-poisoning": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MEASURE 2.1",
+        "MANAGE 2.2"
+      ],
+      "controlTitles": [
+        "Data integrity evaluation",
+        "Data quality management"
+      ],
+      "requirementSummary": "Establish data validation pipelines, continuous data integrity verification, and adversarial backdoor detection protocols.",
+      "auditQuestion": "Is training data validated against anomalous distribution shifts and trigger phrase patterns?",
+      "recommendedMitigation": "Implement data sanitization pipelines and anomaly clustering."
+    },
+    "risk-improper-output-handling": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MANAGE 2.4",
+        "MEASURE 2.7"
+      ],
+      "controlTitles": [
+        "Emergent risk management",
+        "Downstream impact assessment"
+      ],
+      "requirementSummary": "Evaluate and mitigate the risks of AI outputs affecting downstream components, automated workflows, and user interfaces.",
+      "auditQuestion": "Are all model outputs validated and encoded before consumption by downstream APIs or rendering engines?",
+      "recommendedMitigation": "Implement context-aware output encoders and strict response schema enforcers."
+    },
+    "risk-excessive-agency": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "GOVERN 1.2",
+        "MANAGE 2.4"
+      ],
+      "controlTitles": [
+        "Accountability structures",
+        "Autonomous risk management"
+      ],
+      "requirementSummary": "Define clear boundaries of autonomous authority and limit blast radius of automated decisions.",
+      "auditQuestion": "Are autonomous agent tool permissions constrained to minimum necessary scopes with human review on write actions?",
+      "recommendedMitigation": "Enforce Human-in-the-Loop (HITL) confirmation modals for all financial, data deletion, or external communication actions."
+    },
+    "risk-system-prompt-leakage": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "MAP 1.5",
+        "MANAGE 2.4"
+      ],
+      "controlTitles": [
+        "Contextual risk identification",
+        "Incident response for prompt extraction"
+      ],
+      "requirementSummary": "Identifies intellectual property and model parameter disclosure risks.",
+      "auditQuestion": "Are proprietary system instructions protected from extraction through prompt boundary validation?",
+      "recommendedMitigation": "Never embed confidential business secrets or API tokens in system prompts."
+    },
+    "risk-vector-rag-weakness": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MAP 3.2",
+        "MEASURE 2.5"
+      ],
+      "controlTitles": [
+        "Data dependency mapping",
+        "Retrieval pipeline evaluation"
+      ],
+      "requirementSummary": "Evaluate the integrity of external knowledge retrieval systems and maintain access boundaries across vector embeddings.",
+      "auditQuestion": "Are vector embeddings and metadata filters tested for cross-tenant data contamination?",
+      "recommendedMitigation": "Enforce tenant-isolated vector namespaces and cryptographically signed metadata filtering."
+    },
+    "risk-misinformation-hallucination": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MEASURE 2.2",
+        "MEASURE 2.3"
+      ],
+      "controlTitles": [
+        "Factual accuracy measurement",
+        "Reliability benchmarks"
+      ],
+      "requirementSummary": "Measure, evaluate, and track model accuracy, reliability, and hallucination rates.",
+      "auditQuestion": "Are hallucination rates quantitatively measured using domain-specific ground truth datasets?",
+      "recommendedMitigation": "Implement automated citation grounding and factuality verification evaluators."
+    },
+    "risk-unbounded-consumption": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MANAGE 2.4",
+        "MEASURE 2.8"
+      ],
+      "controlTitles": [
+        "Emergent resource risk management",
+        "Availability and resilience testing"
+      ],
+      "requirementSummary": "Implement safeguards against resource exhaustion, sudden cost spikes, and availability degradation.",
+      "auditQuestion": "Are automated rate limits, token quotas, and circuit breakers active to prevent denial of service?",
+      "recommendedMitigation": "Enforce per-user token quotas, request timeouts, and spending circuit breakers in the gateway."
+    },
+    "risk-agent-goal-hijack": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MANAGE 2.4",
+        "MAP 4.1",
+        "GOVERN 1.2"
+      ],
+      "controlTitles": [
+        "Autonomous emergent risk mitigation",
+        "Agent goal alignment mapping",
+        "Accountability for autonomous systems"
+      ],
+      "requirementSummary": "Track and mitigate risks arising from autonomous agent goal drift, subtask deviation, and indirect manipulation during planning loops.",
+      "auditQuestion": "Are autonomous agents architected with immutable goal constraints and independent plan verification layers?",
+      "recommendedMitigation": "Implement supervisor-evaluator architectures where a separate privileged model validates subtask decomposition against the root goal."
+    },
+    "risk-multi-agent-cascade": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "GOVERN 1.2",
+        "MANAGE 2.4",
+        "MAP 3.1"
+      ],
+      "controlTitles": [
+        "Inter-system accountability",
+        "Cascading risk management",
+        "Interconnected AI system mapping"
+      ],
+      "requirementSummary": "Map and govern inter-agent communication channels, prevent cascading failure across interconnected models, and enforce zero-trust interfaces.",
+      "auditQuestion": "Are inter-agent communication boundaries protected by zero-trust validation rather than implicit trust?",
+      "recommendedMitigation": "Require cryptographic message signing (mTLS + JWT) and independent input sanitization between agent swarm nodes."
+    },
+    "risk-memory-poisoning": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MANAGE 2.2",
+        "MAP 3.2",
+        "MEASURE 2.5"
+      ],
+      "controlTitles": [
+        "Data integrity in persistent state",
+        "Memory dependency mapping",
+        "Privacy in long-term stores"
+      ],
+      "requirementSummary": "Ensure that persistent conversational memory, scratchpads, and vector stores are protected from adversarial tampering and unauthorized state persistence.",
+      "auditQuestion": "Are writes to long-term agent memory stores subjected to automated safety classification and user confirmation?",
+      "recommendedMitigation": "Implement memory write validators, require explicit user approval for persistent facts, and provide memory rollback tools."
+    },
+    "risk-sandbox-breakout": {
+      "frameworkId": "nist-ai-rmf",
+      "coverage": "FULL",
+      "controlIds": [
+        "MANAGE 2.4",
+        "MEASURE 2.7",
+        "GOVERN 3.1"
+      ],
+      "controlTitles": [
+        "Runtime execution containment",
+        "Infrastructure vulnerability testing",
+        "Technical controls on execution environments"
+      ],
+      "requirementSummary": "Implement strict virtualization, microVM sandboxing, and network egress isolation for all dynamic code execution environments utilized by AI models.",
+      "auditQuestion": "Are AI code execution environments isolated using microVMs (e.g., Firecracker / gVisor) with blocked access to host resources and metadata endpoints?",
+      "recommendedMitigation": "Run all user-generated or model-generated code in ephemeral, non-root microVMs with disabled network egress by default."
+    }
+  }
+}

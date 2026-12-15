@@ -1,0 +1,58 @@
+{
+  "id": "uk-aisi-safety",
+  "name": "UK AI Safety Institute & Frontier AI Safety Standard",
+  "shortName": "UK AISI Safety Standard",
+  "type": "FRAMEWORK",
+  "category": "Regulatory",
+  "categoryKey": "TECHNICAL_SECURITY",
+  "categoryLabel": "Technische KI-Sicherheit & AppSec",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "TECHNICAL_DEFENSE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Standard des britischen AI Safety Institute für automatisierte Rote Teams, ChemBio-Risiko-Audits und Evaluierung von autonomen KI-Agenten.",
+  "version": "2024 Framework",
+  "organization": "UK Department for Science, Innovation and Technology (DSIT)",
+  "author": "UK Department for Science, Innovation and Technology (DSIT)",
+  "description": "Sicherheitsprüfstandard des UK AI Safety Institute zur Evaluierung von Modellfähigkeiten, Agenten-Autonomie, Cyber-Angriffsfähigkeiten und CBRN-Gefahren.",
+  "badgeColor": "rose",
+  "totalControlsCount": 31,
+  "officialUrl": "https://www.gov.uk/government/organisations/uk-ai-safety-institute",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für UK AI Safety Institute & Frontier AI Safety Standard.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "uk-aisi-safety",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "UK AISI Safety Standard-SEC-01",
+        "UK AISI Safety Standard-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach UK AISI Safety Standard.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß UK AISI Safety Standard implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "uk-aisi-safety",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "UK AISI Safety Standard-PRIV-01",
+        "UK AISI Safety Standard-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

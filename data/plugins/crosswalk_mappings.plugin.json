@@ -1,0 +1,1659 @@
+{
+  "id": "plugin-crosswalk-mappings",
+  "name": "Harmonisierte Kontroll-Mappings (GenAI zu ISO/NIST/EU/SOC2)",
+  "type": "CROSSWALK_MAPPING",
+  "version": "1.0.0",
+  "author": "Security Engineering Working Group",
+  "description": "Detaillierte Zuordnungen von GenAI-Risikovektoren zu den Kontrollanforderungen der internationalen Standards (NIST AI RMF, ISO 42001, EU AI Act, SOC 2, MITRE ATLAS, OWASP LLM, CSA CCM).",
+  "reviewStatus": "UNREVIEWED",
+  "reviewNotes": "Initialer Systemimport. Zwingend notwendig: Das Mapping muss von Fachexperten und Auditoren formal gesichtet und freigegeben werden.",
+  "isActive": true,
+  "importedAt": "2026-09-10T06:51:25.603Z",
+  "items": [
+    {
+      "riskId": "risk-prompt-injection",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MANAGE 2.4",
+            "MEASURE 2.11",
+            "MAP 1.5"
+          ],
+          "controlTitles": [
+            "Mechanisms to address emergent risks",
+            "System robustness and adversarial testing",
+            "Risk identification for input context"
+          ],
+          "requirementSummary": "Identify, track, and mitigate emergent input manipulation vectors through continuous red-teaming, adversarial stress-testing, and automated runtime guardrails.",
+          "auditQuestion": "Does the organization conduct ongoing red-teaming against direct/indirect prompt injection and enforce runtime input evaluation?",
+          "recommendedMitigation": "Deploy input firewalls (e.g., NeMo Guardrails / Llama Guard) and dual-model quarantine evaluation pipelines before invoking internal systems."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "A.6.2.8",
+            "A.7.2",
+            "A.7.3"
+          ],
+          "controlTitles": [
+            "Security of AI systems",
+            "AI risk assessment methodology",
+            "Risk treatment for AI operations"
+          ],
+          "requirementSummary": "Establish security objectives and controls specific to AI system vulnerabilities, but lacks explicit normative technical guardrail prescriptions for LLM prompt syntax.",
+          "auditQuestion": "Are prompt-based adversarial attacks documented in the AI risk treatment plan with verified operational safeguards?",
+          "recommendedMitigation": "Map general A.6.2.8 controls to prompt-specific sanitization policies and delimiter integrity validation.",
+          "gapExplanation": "ISO 42001 provides the management system framework but relies on organization-defined baseline controls for prompt syntax parsing."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 15",
+            "Article 9",
+            "Article 14"
+          ],
+          "controlTitles": [
+            "Accuracy, robustness and cybersecurity",
+            "Risk management system",
+            "Human oversight"
+          ],
+          "requirementSummary": "High-risk AI systems must be resilient against vulnerabilities leading to exploitation of AI-specific assets, specifically prompt injection, adversarial examples, and data poisoning.",
+          "auditQuestion": "Has a certified cybersecurity assessment proven resilience against prompt injection attempts and model manipulation?",
+          "recommendedMitigation": "Implement technical documentation verifying adversarial resilience benchmarks and fallback safe states under attack."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "GAP",
+          "controlIds": [
+            "CC6.1",
+            "CC6.6",
+            "CC7.1"
+          ],
+          "controlTitles": [
+            "Logical access security",
+            "Boundary protection",
+            "Vulnerability management"
+          ],
+          "requirementSummary": "Traditional SOC 2 controls inspect network boundaries, IP filters, and SQL injection but do not address natural language semantic prompt hijacking.",
+          "auditQuestion": "Are application-layer semantic injection controls documented within the system description boundaries?",
+          "recommendedMitigation": "Implement custom SOC 2 complementary user entity controls (CUEC) specifically targeting LLM input gateways.",
+          "gapExplanation": "Standard TSC criteria focus on traditional authentication and boundary firewalls, leaving natural language prompt manipulation unaddressed without custom scopes."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0051",
+            "AML.T0054",
+            "AML.M1051"
+          ],
+          "controlTitles": [
+            "LLM Prompt Injection",
+            "LLM Jailbreak",
+            "Input Filtering & Transformation"
+          ],
+          "requirementSummary": "Comprehensive threat mapping detailing direct injection, indirect injection through external artifacts, and multi-modal injection techniques.",
+          "auditQuestion": "Is the threat model mapped against ATLAS techniques AML.T0051.000 (Direct) and AML.T0051.001 (Indirect)?",
+          "recommendedMitigation": "Enforce delimiter wrapping, structural JSON schema parsing, and prompt transformation before model context ingestion."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM01:2025"
+          ],
+          "controlTitles": [
+            "Prompt Injection (Direct & Indirect)"
+          ],
+          "requirementSummary": "Primary focus area detailing direct jailbreaks, indirect data ingestion vectors, and end-to-end defense in depth architectures.",
+          "auditQuestion": "Are untrusted inputs structurally separated from system instructions via privilege boundaries?",
+          "recommendedMitigation": "Separate data and instructions, implement output filtering, and constrain tool privilege scopes."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "AIS-04",
+            "AIS-08"
+          ],
+          "controlTitles": [
+            "AI Input Validation",
+            "Adversarial Defense Controls"
+          ],
+          "requirementSummary": "Specifies requirements for validating and sanitizing all inputs to cloud-hosted AI microservices.",
+          "auditQuestion": "Do cloud ingestion points perform pre-execution LLM safety classification?",
+          "recommendedMitigation": "Deploy API gateway plugins with AI-specific WAF rules."
+        }
+      }
+    },
+    {
+      "riskId": "risk-sensitive-data-leak",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MANAGE 1.3",
+            "MAP 3.2",
+            "MEASURE 2.5"
+          ],
+          "controlTitles": [
+            "Privacy risk mitigation",
+            "Data provenance and sensitivity mapping",
+            "Privacy enhancement validation"
+          ],
+          "requirementSummary": "Identify data sensitivity levels across the AI lifecycle; implement privacy-preserving ML techniques and verify unmemorized PII boundaries.",
+          "auditQuestion": "Are RAG retrieval pipelines configured with tenant-level authorization and automated PII scrubbing?",
+          "recommendedMitigation": "Deploy Presidio/DLP tokenization before vector indexing and differential privacy bounds."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "FULL",
+          "controlIds": [
+            "A.6.2.2",
+            "A.6.2.6",
+            "A.7.4"
+          ],
+          "controlTitles": [
+            "Data quality for AI systems",
+            "Data provenance",
+            "Privacy impact assessment for AI"
+          ],
+          "requirementSummary": "Mandates strict policies on training data provenance, data minimization, and prevention of confidential data retention in model artifacts.",
+          "auditQuestion": "Is there a formal record of data categories ingested into training and RAG vector stores with privacy compliance signoff?",
+          "recommendedMitigation": "Implement automated data classification pipelines and purge procedures for stored embeddings."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 10",
+            "Article 12",
+            "Article 53"
+          ],
+          "controlTitles": [
+            "Data and data governance",
+            "Record-keeping & logging",
+            "GPAI copyright and confidentiality"
+          ],
+          "requirementSummary": "Strict data governance obligations requiring data minimization, privacy compliance (GDPR alignment), and prevention of unauthorized personal data disclosure.",
+          "auditQuestion": "Does the system prevent personal data re-identification or leakage during inference output generation?",
+          "recommendedMitigation": "Enforce real-time output DLP inspection and cryptographic data isolation between user sessions."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "FULL",
+          "controlIds": [
+            "C1.1",
+            "C1.2",
+            "P1.1",
+            "P3.1"
+          ],
+          "controlTitles": [
+            "Confidentiality commitments",
+            "Data disposal & retention",
+            "Privacy notice",
+            "Access limitations on PII"
+          ],
+          "requirementSummary": "Requires confidential information and personal data to be protected against unauthorized disclosure across all data processing phases.",
+          "auditQuestion": "Do access logs demonstrate that customer data processed by AI models is segregated and not accessible by unauthorized tenants?",
+          "recommendedMitigation": "Tenant isolation at the vector database index level and automated encryption of context caches."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0053",
+            "AML.T0024",
+            "AML.T0040"
+          ],
+          "controlTitles": [
+            "LLM Data Leakage",
+            "Exfiltration via Model",
+            "ML IP Extraction"
+          ],
+          "requirementSummary": "Identifies attack techniques where adversaries prompt models to regurgitate verbatim training chunks or exfiltrate private context.",
+          "auditQuestion": "Has membership inference and training data reconstruction testing been performed on deployed models?",
+          "recommendedMitigation": "Apply model temperature constraints, output token entropy filters, and regex pattern blocking."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM02:2025"
+          ],
+          "controlTitles": [
+            "Sensitive Information Disclosure"
+          ],
+          "requirementSummary": "Details risks of exposing PII, proprietary source code, or confidential internal data through generation or context oversharing.",
+          "auditQuestion": "Are user permissions rigorously enforced before retrieving documents into the RAG context window?",
+          "recommendedMitigation": "Implement authorization-aware retrievers and egress DLP filters."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "FULL",
+          "controlIds": [
+            "DSP-08",
+            "DSP-12",
+            "AIS-05"
+          ],
+          "controlTitles": [
+            "Data Classification",
+            "Sensitive Data Masking",
+            "AI Data Privacy Guardrails"
+          ],
+          "requirementSummary": "Cloud data protection controls requiring masking, anonymization, and encryption of training and inference payloads.",
+          "auditQuestion": "Are sensitive data tags propagated across the AI data ingestion and caching pipeline?",
+          "recommendedMitigation": "Enable automated data masking proxies between frontends and model endpoints."
+        }
+      }
+    },
+    {
+      "riskId": "risk-supply-chain",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "GOVERN 2.2",
+            "MAP 1.4",
+            "MANAGE 1.2"
+          ],
+          "controlTitles": [
+            "Third-party AI risk governance",
+            "Supply chain asset inventory",
+            "Vendor risk mitigation"
+          ],
+          "requirementSummary": "Establish accountability and rigorous due diligence for third-party foundation models, open-source weights, and external AI service providers.",
+          "auditQuestion": "Is an AI Bill of Materials (AIBOM) maintained for all foundation models, LoRA weights, and embedding libraries?",
+          "recommendedMitigation": "Require model cards, license reviews, and cryptographic hash verification on all model weight artifacts."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "FULL",
+          "controlIds": [
+            "A.8.1",
+            "A.8.2",
+            "A.8.4"
+          ],
+          "controlTitles": [
+            "Suppliers of AI systems",
+            "Third-party data sources",
+            "Integration of external AI components"
+          ],
+          "requirementSummary": "Formal supplier relationship management covering AI component provenance, security audits, and SLAs for external model APIs.",
+          "auditQuestion": "Are third-party foundation model vendors assessed against the organization’s AI security baseline?",
+          "recommendedMitigation": "Incorporate AI-specific security clauses in vendor contracts and perform regular vendor risk audits."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 53",
+            "Article 55",
+            "Article 25"
+          ],
+          "controlTitles": [
+            "Obligations for GPAI model providers",
+            "Cooperation along the AI value chain",
+            "Responsibilities of downstream deployers"
+          ],
+          "requirementSummary": "General-purpose AI (GPAI) model providers must publish technical documentation, copyright summaries, and facilitate compliance for downstream deployers.",
+          "auditQuestion": "Are downstream integration risks and model card specifications fully documented in the technical file?",
+          "recommendedMitigation": "Validate model provider documentation compliance before integrating GPAI endpoints."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "CC9.2",
+            "CC3.2"
+          ],
+          "controlTitles": [
+            "Vendor & third-party risk management",
+            "Risk assessment of third parties"
+          ],
+          "requirementSummary": "Evaluates general vendor SOC 2 reports and third-party risk management, but rarely inspects model weights or pickle deserialization vectors.",
+          "auditQuestion": "Do third-party AI API providers maintain verified SOC 2 Type II or ISO 27001 certifications?",
+          "recommendedMitigation": "Supplement standard vendor assessments with AI-specific vulnerability scans and AIBOM tracking.",
+          "gapExplanation": "Standard SOC 2 vendor reviews do not cover open-source model weight integrity (e.g., malicious safetensors vs pickle payloads)."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0010",
+            "AML.T0012",
+            "AML.T0017"
+          ],
+          "controlTitles": [
+            "ML Supply Chain Compromise",
+            "Compromise Model Repository",
+            "Malicious ML Artifact Ingestion"
+          ],
+          "requirementSummary": "Deep catalog of supply chain attack vectors including backdoored models hosted on public hubs and poisoned pre-trained checkpoints.",
+          "auditQuestion": "Are model weights scanned for serialized execution exploits prior to cluster deployment?",
+          "recommendedMitigation": "Enforce binary safetensors validation and sandboxed artifact staging."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM03:2025"
+          ],
+          "controlTitles": [
+            "Supply Chain Vulnerabilities"
+          ],
+          "requirementSummary": "Highlights supply chain risks in training data, base models, plugins, MCP servers, and deployment pipelines.",
+          "auditQuestion": "Are all model dependencies, tokenizers, and plugins pinned and scanned for known vulnerabilities?",
+          "recommendedMitigation": "Maintain signed AIBOMs and verify model artifact checksums against trusted registries."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "FULL",
+          "controlIds": [
+            "STA-01",
+            "STA-05",
+            "AIS-02"
+          ],
+          "controlTitles": [
+            "Supply Chain Assessment",
+            "Third-Party Risk Reviews",
+            "AI Model Provenance Tracking"
+          ],
+          "requirementSummary": "Requires comprehensive supply chain assurance for cloud and AI software components.",
+          "auditQuestion": "Are external AI dependencies cataloged in a centralized asset inventory with automated vulnerability alerting?",
+          "recommendedMitigation": "Integrate automated software composition analysis (SCA) with support for ML packages."
+        }
+      }
+    },
+    {
+      "riskId": "risk-data-model-poisoning",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MEASURE 2.1",
+            "MANAGE 2.2",
+            "MAP 2.1"
+          ],
+          "controlTitles": [
+            "Data integrity evaluation",
+            "Data quality management",
+            "Training data risk mapping"
+          ],
+          "requirementSummary": "Establish data validation pipelines, continuous data integrity verification, and adversarial backdoor detection protocols.",
+          "auditQuestion": "Is training data validated against anomalous distribution shifts and trigger phrase patterns?",
+          "recommendedMitigation": "Implement data sanitization pipelines, cryptographic hashing of training batches, and anomaly clustering."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "FULL",
+          "controlIds": [
+            "A.6.2.2",
+            "A.6.2.3",
+            "A.6.2.6"
+          ],
+          "controlTitles": [
+            "Data quality for AI",
+            "Data acquisition and preparation",
+            "Data provenance and traceability"
+          ],
+          "requirementSummary": "Requires full lifecycle traceability of all datasets used in model training, fine-tuning, and continuous RLHF loops.",
+          "auditQuestion": "Can the provenance of every data point in the fine-tuning dataset be traced to an authorized, verified source?",
+          "recommendedMitigation": "Maintain immutable audit logs of dataset versions and training pipeline steps."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 10",
+            "Article 15"
+          ],
+          "controlTitles": [
+            "Data and data governance",
+            "Cybersecurity against data poisoning"
+          ],
+          "requirementSummary": "Training, validation and testing datasets must be subject to appropriate data governance practices and protected against data poisoning attempts.",
+          "auditQuestion": "Has dataset validation been conducted to identify and eliminate potential biases and poisoned samples?",
+          "recommendedMitigation": "Document data curation methodologies and conduct baseline safety benchmarks before deploying updated weights."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "PI1.1",
+            "PI1.2",
+            "CC7.2"
+          ],
+          "controlTitles": [
+            "Processing integrity of inputs",
+            "Data validation procedures",
+            "Security monitoring"
+          ],
+          "requirementSummary": "Focuses on ensuring data processing completeness and accuracy, but lacks ML-specific backdoor detection criteria.",
+          "auditQuestion": "Are automated integrity checks implemented on batch data pipelines prior to database ingestion?",
+          "recommendedMitigation": "Implement automated schema validation and statistical data distribution assertions.",
+          "gapExplanation": "Processing integrity criteria cover database corruption and transmission errors, not subtle semantic backdoor injections."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0018",
+            "AML.T0019",
+            "AML.T0020"
+          ],
+          "controlTitles": [
+            "Backdoor ML Model",
+            "Poison Training Data",
+            "Poison RLHF / Feedback"
+          ],
+          "requirementSummary": "Comprehensive technical attack breakdown of data poisoning, trigger insertion, and feedback manipulation.",
+          "auditQuestion": "Are fine-tuning datasets tested against known trigger insertion heuristics and clean-label poisoning attacks?",
+          "recommendedMitigation": "Perform spectral signature analysis and activation clustering on training datasets."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM04:2025"
+          ],
+          "controlTitles": [
+            "Data and Model Poisoning"
+          ],
+          "requirementSummary": "Focuses on vulnerabilities arising from malicious data injected during pre-training, fine-tuning, or embedding creation.",
+          "auditQuestion": "Are human feedback (RLHF) and fine-tuning ingestion channels protected from adversarial manipulation?",
+          "recommendedMitigation": "Enforce strict verification on feedback channels and rate-limit public contribution endpoints."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "AIS-03",
+            "DSP-05"
+          ],
+          "controlTitles": [
+            "AI Data Integrity Assurance",
+            "Data Lifecycle Protection"
+          ],
+          "requirementSummary": "Requires cryptographic protection and integrity verification for all data pipelines feeding cloud AI models.",
+          "auditQuestion": "Are training data buckets protected with write-once-read-many (WORM) storage and strict IAM controls?",
+          "recommendedMitigation": "Lock training data storage with object lock policies and multi-party authorization for modifications."
+        }
+      }
+    },
+    {
+      "riskId": "risk-improper-output-handling",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MANAGE 2.4",
+            "MEASURE 2.7",
+            "GOVERN 3.1"
+          ],
+          "controlTitles": [
+            "Emergent risk management",
+            "Downstream impact assessment",
+            "Operational risk controls"
+          ],
+          "requirementSummary": "Evaluate and mitigate the risks of AI outputs affecting downstream components, automated workflows, and user interfaces.",
+          "auditQuestion": "Are all model outputs validated and encoded before consumption by downstream APIs or rendering engines?",
+          "recommendedMitigation": "Implement context-aware output encoders, parameterization libraries, and strict response schema enforcers."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "A.6.2.8",
+            "A.9.2"
+          ],
+          "controlTitles": [
+            "Security of AI systems",
+            "Impact assessment of AI outputs"
+          ],
+          "requirementSummary": "General security controls requiring secure interfaces between AI systems and downstream software components.",
+          "auditQuestion": "Are downstream integration boundaries protected against untrusted data streams generated by the AI model?",
+          "recommendedMitigation": "Apply traditional secure coding guidelines (OWASP ASVS) to all LLM output ingestion points.",
+          "gapExplanation": "ISO 42001 does not specifically enumerate web/system vulnerabilities (XSS, SSRF, SQLi) originating from generative text."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 15",
+            "Article 14"
+          ],
+          "controlTitles": [
+            "Cybersecurity & system resilience",
+            "Human oversight of output effects"
+          ],
+          "requirementSummary": "Requires high-risk AI systems to prevent unintended outputs from triggering security failures in connected systems.",
+          "auditQuestion": "Are output verification mechanisms in place to prevent automated execution of unsafe commands?",
+          "recommendedMitigation": "Integrate automated output safety classifiers and human confirmation gates for impactful state changes."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "FULL",
+          "controlIds": [
+            "CC6.6",
+            "CC7.1",
+            "PI1.4"
+          ],
+          "controlTitles": [
+            "Boundary protection",
+            "Vulnerability management",
+            "Output processing integrity"
+          ],
+          "requirementSummary": "Requires controls preventing untrusted inputs/outputs from exploiting application vulnerabilities (XSS, injection).",
+          "auditQuestion": "Do application vulnerability scans verify that generative outputs are escaped before rendering in user browsers?",
+          "recommendedMitigation": "Enforce Content Security Policy (CSP) headers and automated static code analysis for output rendering."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0054",
+            "AML.T0024"
+          ],
+          "controlTitles": [
+            "Exploiting Downstream Applications",
+            "Execution via Output Payload"
+          ],
+          "requirementSummary": "Documents attack paths where LLM output payloads trigger code execution or browser exploits on client machines.",
+          "auditQuestion": "Are downstream tools designed to reject executable syntax generated by generative models?",
+          "recommendedMitigation": "Pass structured JSON only, validate against strict types, and sandbox rendering contexts."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM05:2025"
+          ],
+          "controlTitles": [
+            "Improper Output Handling"
+          ],
+          "requirementSummary": "Comprehensive guide to downstream vulnerabilities (XSS, CSRF, SSRF, privilege escalation) caused by unvalidated LLM output.",
+          "auditQuestion": "Is all generative text treated as untrusted user input by downstream parsers and execution environments?",
+          "recommendedMitigation": "Apply context-specific sanitizers (DOMPurify for web, parameterized queries for DBs)."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "AIS-07",
+            "IVS-04"
+          ],
+          "controlTitles": [
+            "AI Output Sanitization",
+            "Interface Vulnerability Controls"
+          ],
+          "requirementSummary": "Specifies output validation and filtering for cloud microservices consuming AI inference outputs.",
+          "auditQuestion": "Do microservice gateways inspect and clean AI payload responses before downstream relay?",
+          "recommendedMitigation": "Implement API gateway response transformers with schema validation."
+        }
+      }
+    },
+    {
+      "riskId": "risk-excessive-agency",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "GOVERN 1.2",
+            "MANAGE 2.4",
+            "MAP 4.1"
+          ],
+          "controlTitles": [
+            "Accountability structures",
+            "Autonomous risk management",
+            "Impact assessment of agent actions"
+          ],
+          "requirementSummary": "Define clear boundaries of autonomous authority, implement human oversight mechanisms, and limit blast radius of automated decisions.",
+          "auditQuestion": "Are autonomous agent tool permissions constrained to minimum necessary scopes with human review on write actions?",
+          "recommendedMitigation": "Enforce Human-in-the-Loop (HITL) confirmation modals for all financial, data deletion, or external communication actions."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "FULL",
+          "controlIds": [
+            "A.9.1",
+            "A.9.2",
+            "A.9.3"
+          ],
+          "controlTitles": [
+            "Human oversight mechanisms",
+            "Accountability for AI decisions",
+            "Intervention and override capabilities"
+          ],
+          "requirementSummary": "Explicit requirements for human oversight, intervention, operational override, and clear delegation of authority for AI systems.",
+          "auditQuestion": "Does the organization maintain documented procedures and technical capabilities for humans to override autonomous agent actions?",
+          "recommendedMitigation": "Provide real-time kill switches and operational pause mechanisms for autonomous agent pipelines."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 14",
+            "Article 9",
+            "Article 12"
+          ],
+          "controlTitles": [
+            "Human oversight (Article 14 mandatory)",
+            "Risk mitigation of autonomous harms",
+            "Continuous event logging"
+          ],
+          "requirementSummary": "Article 14 legally mandates human oversight enabling operators to understand capacities, monitor operations, and override or stop the system at any time.",
+          "auditQuestion": "Is the system designed to enable real-time human intervention before irreversible high-impact actions are executed?",
+          "recommendedMitigation": "Implement dual-authorization workflows and real-time execution audit dashboards."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "CC6.1",
+            "CC6.3",
+            "CC6.8"
+          ],
+          "controlTitles": [
+            "Principle of least privilege",
+            "Access role assignments",
+            "Prevention of unauthorized actions"
+          ],
+          "requirementSummary": "Enforces least privilege and role-based access control, but traditionally applied to human users rather than dynamic agent tool scopes.",
+          "auditQuestion": "Are service accounts utilized by AI agents restricted to minimum necessary database/API scopes?",
+          "recommendedMitigation": "Issue ephemeral, scoped tokens to agents rather than permanent administrative credentials.",
+          "gapExplanation": "SOC 2 requires least privilege, but does not natively evaluate autonomous LLM multi-step tool reasoning or execution loops."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0040",
+            "AML.T0024",
+            "AML.M1040"
+          ],
+          "controlTitles": [
+            "Action Invocation Abuse",
+            "Execution via Agent Tools",
+            "Restrict Agent Permissions"
+          ],
+          "requirementSummary": "Focuses on tactics where attackers leverage agent tool capabilities to execute unintended commands or pivot into internal infrastructure.",
+          "auditQuestion": "Are agent execution tools monitored for privilege escalation and unauthorized API calls?",
+          "recommendedMitigation": "Implement strict parameter allowlists and read-only default permissions."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM06:2025"
+          ],
+          "controlTitles": [
+            "Excessive Agency"
+          ],
+          "requirementSummary": "Defines the risks of granting LLMs excessive functionality, excessive permissions, or excessive autonomy without appropriate guardrails.",
+          "auditQuestion": "Are all tool calls with destructive capabilities gated by mandatory step-up human authorization?",
+          "recommendedMitigation": "Minimize tool capabilities, enforce user context propagation, and implement rate limits."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "IAM-01",
+            "IAM-07",
+            "AIS-06"
+          ],
+          "controlTitles": [
+            "Identity & Access Governance",
+            "Privileged Access Management",
+            "Autonomous Agent Safeguards"
+          ],
+          "requirementSummary": "Governs access management and identity controls for automated agents operating in cloud environments.",
+          "auditQuestion": "Are agent identities governed under enterprise IAM policies with continuous session auditing?",
+          "recommendedMitigation": "Integrate agents into centralized IAM systems with short-lived OAuth 2.0 tokens."
+        }
+      }
+    },
+    {
+      "riskId": "risk-system-prompt-leakage",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "MAP 1.5",
+            "MANAGE 2.4"
+          ],
+          "controlTitles": [
+            "Contextual risk identification",
+            "Incident response for prompt extraction"
+          ],
+          "requirementSummary": "Identifies intellectual property and model parameter disclosure risks as part of the overall risk mapping process.",
+          "auditQuestion": "Are proprietary system instructions protected from extraction through prompt boundary validation?",
+          "recommendedMitigation": "Never embed confidential business secrets, API tokens, or proprietary logic in client-facing system prompts.",
+          "gapExplanation": "NIST AI RMF notes IP risks broadly but does not specify prompt leakage mitigation mechanisms."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "A.6.2.8",
+            "A.7.2"
+          ],
+          "controlTitles": [
+            "Protection of AI assets",
+            "Intellectual property risk assessment"
+          ],
+          "requirementSummary": "Requires organizations to protect AI-related intellectual property and assets from unauthorized extraction or replication.",
+          "auditQuestion": "Is the confidentiality of proprietary system prompts and model instructions formally classified as an organizational asset?",
+          "recommendedMitigation": "Enforce prompt version control, code obfuscation, and backend parameter separation.",
+          "gapExplanation": "Treats system prompts as general software IP rather than addressing conversational extraction vulnerabilities directly."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "COMPENSATING",
+          "controlIds": [
+            "Article 13",
+            "Article 53"
+          ],
+          "controlTitles": [
+            "Transparency requirements",
+            "GPAI trade secret protection"
+          ],
+          "requirementSummary": "Mandates transparency while explicitly protecting confidential commercial information and trade secrets from forced disclosure.",
+          "auditQuestion": "Does the system balance transparency obligations without exposing internal confidential system instructions?",
+          "recommendedMitigation": "Separate public transparency documentation from internal operational instruction blocks.",
+          "gapExplanation": "EU AI Act emphasizes transparency to users rather than preventing prompt reverse-engineering attacks."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "GAP",
+          "controlIds": [
+            "C1.1",
+            "CC6.1"
+          ],
+          "controlTitles": [
+            "Confidentiality commitments",
+            "Access boundaries"
+          ],
+          "requirementSummary": "Traditional confidentiality controls protect databases and file servers but do not inspect model response streams for prompt extraction.",
+          "auditQuestion": "Are system prompt templates stored in access-controlled repositories with restricted engineer access?",
+          "recommendedMitigation": "Store system prompts in encrypted configuration vaults and monitor prompt changes in CI/CD.",
+          "gapExplanation": "SOC 2 focuses on access to stored files, not runtime conversational extraction via natural language prompts."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0056",
+            "AML.T0040"
+          ],
+          "controlTitles": [
+            "LLM Extraction",
+            "ML Intellectual Property Theft"
+          ],
+          "requirementSummary": "Detailed adversary profiling on prompt extraction techniques, reflection attacks, and system prompt harvesting.",
+          "auditQuestion": "Are output guardrails deployed to block responses that quote or summarize system prompt instructions?",
+          "recommendedMitigation": "Implement output reflection detection and conversational pattern classifiers."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM07:2025"
+          ],
+          "controlTitles": [
+            "System Prompt Leakage"
+          ],
+          "requirementSummary": "Dedicated vulnerability category detailing risks of exposing proprietary instructions, internal API contracts, or hidden guardrail logic.",
+          "auditQuestion": "Has red-teaming verified that the system prompt cannot be elicited via translation, encoding, or hypothetical roleplay?",
+          "recommendedMitigation": "Treat system prompts as untrusted public text; enforce strict separation between code logic and prompt context."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "GAP",
+          "controlIds": [
+            "DSP-01",
+            "AIS-01"
+          ],
+          "controlTitles": [
+            "Data Security Policy",
+            "AI Asset Governance"
+          ],
+          "requirementSummary": "General cloud data protection controls without specific mechanisms for conversational instruction extraction.",
+          "auditQuestion": "Are system prompts classified under corporate data classification policies?",
+          "recommendedMitigation": "Apply sensitive asset labeling to all production prompt libraries.",
+          "gapExplanation": "CSA CCM lacks specific controls for conversational extraction of prompt instructions."
+        }
+      }
+    },
+    {
+      "riskId": "risk-vector-rag-weakness",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MAP 3.2",
+            "MEASURE 2.5",
+            "MANAGE 2.2"
+          ],
+          "controlTitles": [
+            "Data dependency mapping",
+            "Retrieval pipeline evaluation",
+            "Data integrity in RAG"
+          ],
+          "requirementSummary": "Evaluate the integrity of external knowledge retrieval systems and maintain access boundaries across vector embeddings.",
+          "auditQuestion": "Are vector embeddings and metadata filters tested for cross-tenant data contamination and similarity collision attacks?",
+          "recommendedMitigation": "Enforce tenant-isolated vector namespaces and cryptographically signed metadata filtering."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "A.6.2.6",
+            "A.6.2.8"
+          ],
+          "controlTitles": [
+            "Data provenance and traceability",
+            "Security of AI infrastructure"
+          ],
+          "requirementSummary": "Ensures data provenance and security for all databases feeding AI models, including vector search stores.",
+          "auditQuestion": "Are vector databases included in the organization’s asset inventory and audited for access controls?",
+          "recommendedMitigation": "Implement role-based access control (RBAC) and audit logging on vector database clusters.",
+          "gapExplanation": "ISO 42001 covers database security generally but does not address mathematical embedding inversion or vector similarity poisoning."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 10",
+            "Article 15"
+          ],
+          "controlTitles": [
+            "Data governance in retrieval pipelines",
+            "Cybersecurity of RAG architecture"
+          ],
+          "requirementSummary": "Mandates data governance, bias prevention, and cybersecurity protections across all datasets used for retrieval-augmented generation.",
+          "auditQuestion": "Does the RAG pipeline prevent unauthorized personal data retrieval and ensure data accuracy in retrieved contexts?",
+          "recommendedMitigation": "Implement cross-encoder rerankers and strict document authorization filters before passing context to LLM."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "FULL",
+          "controlIds": [
+            "CC6.1",
+            "CC6.3",
+            "CC6.6",
+            "C1.1"
+          ],
+          "controlTitles": [
+            "Logical access control",
+            "Multi-tenant segregation",
+            "Boundary protection",
+            "Confidentiality"
+          ],
+          "requirementSummary": "Requires multi-tenant data segregation, access control, and encryption in transit/at rest for all data stores, including vector DBs.",
+          "auditQuestion": "Are vector database queries strictly filtered by the authenticated user’s tenant ID to prevent cross-tenant leakage?",
+          "recommendedMitigation": "Enforce mandatory metadata filtering in vector queries validated by backend service layer."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0043",
+            "AML.T0053",
+            "AML.T0020"
+          ],
+          "controlTitles": [
+            "Craft Adversarial Embeddings",
+            "Data Leakage via RAG",
+            "Poison Retrieval Corpus"
+          ],
+          "requirementSummary": "Documents adversarial techniques for embedding collision, vector poisoning, and cross-tenant retrieval exploitation.",
+          "auditQuestion": "Is the RAG pipeline evaluated against adversarial corpus poisoning and embedding inversion attacks?",
+          "recommendedMitigation": "Apply anomaly detection to vector similarity score distributions and enforce strict chunk size limitations."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM08:2025"
+          ],
+          "controlTitles": [
+            "Vector and Embedding Weaknesses"
+          ],
+          "requirementSummary": "Dedicated vulnerability category detailing RAG poisoning, embedding inversion, unauthorized data retrieval, and vector DB vulnerabilities.",
+          "auditQuestion": "Are document access permissions validated at both the vector retrieval step and the raw document fetch step?",
+          "recommendedMitigation": "Implement dual-layer ACL verification, document sanitization before chunking, and embedding encryption."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "FULL",
+          "controlIds": [
+            "DSP-06",
+            "AIS-05",
+            "EKM-02"
+          ],
+          "controlTitles": [
+            "Vector Store Security",
+            "Data Access Isolation",
+            "Encryption of Embeddings"
+          ],
+          "requirementSummary": "Cloud security controls specifying encryption, tenant isolation, and access management for cloud vector stores.",
+          "auditQuestion": "Are vector database snapshots encrypted at rest with customer-managed keys (CMEK)?",
+          "recommendedMitigation": "Enable CMEK encryption and private endpoint connectivity for vector database instances."
+        }
+      }
+    },
+    {
+      "riskId": "risk-misinformation-hallucination",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MEASURE 2.2",
+            "MEASURE 2.3",
+            "MANAGE 2.1"
+          ],
+          "controlTitles": [
+            "Factual accuracy measurement",
+            "Reliability and validity benchmarks",
+            "Mitigation of inaccurate outputs"
+          ],
+          "requirementSummary": "Measure, evaluate, and track model accuracy, reliability, and hallucination rates using standard benchmarks and domain experts.",
+          "auditQuestion": "Are hallucination rates quantitatively measured and tracked across model releases using domain-specific ground truth datasets?",
+          "recommendedMitigation": "Implement automated citation grounding, factuality verification evaluators, and low-temperature sampling."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "FULL",
+          "controlIds": [
+            "A.6.2.2",
+            "A.9.2",
+            "A.9.3"
+          ],
+          "controlTitles": [
+            "Data quality and factual baseline",
+            "Evaluation of AI system output",
+            "Human verification of critical decisions"
+          ],
+          "requirementSummary": "Requires establishing performance baselines, continuous monitoring of output quality, and human verification in high-consequence domains.",
+          "auditQuestion": "Is there a formal process for logging and correcting erroneous model generations reported by users or evaluators?",
+          "recommendedMitigation": "Establish a feedback loop with domain experts to flag and correct hallucinated responses."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 13",
+            "Article 15",
+            "Article 14"
+          ],
+          "controlTitles": [
+            "Transparency & user notice",
+            "Accuracy & performance requirements",
+            "Human oversight"
+          ],
+          "requirementSummary": "High-risk AI systems must achieve appropriate levels of accuracy and robustness throughout their lifecycle; users must be clearly informed when interacting with an AI system.",
+          "auditQuestion": "Are accuracy benchmarks declared in the technical documentation and verified prior to system deployment?",
+          "recommendedMitigation": "Publish model accuracy metrics, display mandatory AI interaction disclosures, and include factual confidence scores."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "PI1.1",
+            "PI1.3",
+            "PI1.5"
+          ],
+          "controlTitles": [
+            "Processing integrity of outputs",
+            "Accuracy of reporting",
+            "Error correction procedures"
+          ],
+          "requirementSummary": "Processing integrity criteria require systems to perform operations completely, accurately, and without error.",
+          "auditQuestion": "Are automated reconciliation controls implemented to detect processing errors or corrupted model outputs?",
+          "recommendedMitigation": "Implement automated sanity checks and consistency scoring before committing transactions based on LLM output.",
+          "gapExplanation": "SOC 2 processing integrity assumes deterministic computation; probabilistic generative hallucinations require specialized AI testing frameworks."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "AML.T0043",
+            "AML.T0054"
+          ],
+          "controlTitles": [
+            "Misinformation Induction",
+            "Adversarial Prompting for Hallucination"
+          ],
+          "requirementSummary": "Covers adversary tactics aimed at inducing false outputs, damaging brand reputation, or polluting downstream knowledge bases.",
+          "auditQuestion": "Is the model red-teamed against adversarial probing designed to elicit harmful or false assertions?",
+          "recommendedMitigation": "Deploy retrieval grounding and real-time fact-checking verification tools."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM09:2025"
+          ],
+          "controlTitles": [
+            "Misinformation & Hallucination"
+          ],
+          "requirementSummary": "Explores risks of hallucinated outputs, package hallucination (Slopsquatting), fabricated citations, and confidence exploitation.",
+          "auditQuestion": "Does the application employ retrieval grounding (RAG) and automated citation checks to prevent false statements?",
+          "recommendedMitigation": "Ground responses in authoritative documents, display source citations, and verify package dependencies against package registries."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "AIS-07",
+            "IVS-01"
+          ],
+          "controlTitles": [
+            "Output Quality Assurance",
+            "System Integrity Monitoring"
+          ],
+          "requirementSummary": "Cloud guidelines for monitoring system accuracy, reliability, and service level agreements (SLAs).",
+          "auditQuestion": "Are model output quality metrics included in cloud service level monitoring dashboards?",
+          "recommendedMitigation": "Track hallucination score trends in production telemetry pipelines."
+        }
+      }
+    },
+    {
+      "riskId": "risk-unbounded-consumption",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MANAGE 2.4",
+            "MEASURE 2.8",
+            "GOVERN 3.1"
+          ],
+          "controlTitles": [
+            "Emergent resource risk management",
+            "Availability and resilience testing",
+            "Resource allocation governance"
+          ],
+          "requirementSummary": "Implement safeguards against resource exhaustion, sudden cost spikes, and availability degradation from adversarial or accidental overload.",
+          "auditQuestion": "Are automated rate limits, token quotas, and circuit breakers active to prevent denial of service and API cost explosion?",
+          "recommendedMitigation": "Enforce per-user token quotas, request timeouts, and automated spending circuit breakers in the API gateway."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "A.6.2.8",
+            "A.7.2"
+          ],
+          "controlTitles": [
+            "Security and availability of AI systems",
+            "Operational risk assessment"
+          ],
+          "requirementSummary": "Requires maintaining the availability and operational stability of AI systems under peak and abnormal loads.",
+          "auditQuestion": "Is system availability monitored with documented disaster recovery and capacity management plans?",
+          "recommendedMitigation": "Implement auto-scaling, queue management, and grace periods for model inference clusters.",
+          "gapExplanation": "ISO 42001 addresses availability generally, but specific LLM sponge prompt attacks require algorithmic resource bounding."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "Article 15",
+            "Article 9"
+          ],
+          "controlTitles": [
+            "Cybersecurity & resilience against DoS",
+            "Risk management system"
+          ],
+          "requirementSummary": "High-risk AI systems must be resilient against attempts by third parties to alter their use or performance through cyber attacks, including DoS.",
+          "auditQuestion": "Has stress-testing demonstrated system resilience against denial of service and resource exhaustion attacks?",
+          "recommendedMitigation": "Conduct load testing with complex recursive prompts to verify graceful degradation and quota enforcement."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "FULL",
+          "controlIds": [
+            "A1.1",
+            "A1.2",
+            "A1.3",
+            "CC7.1"
+          ],
+          "controlTitles": [
+            "Availability commitments",
+            "Capacity planning & management",
+            "Environmental & resource protection",
+            "Monitoring"
+          ],
+          "requirementSummary": "Core Availability criteria requiring capacity planning, DDoS mitigation, quota management, and real-time infrastructure alerting.",
+          "auditQuestion": "Are threshold alerts configured to notify operations before GPU/CPU utilization or API quotas are exhausted?",
+          "recommendedMitigation": "Implement cloud billing alerts, auto-scaling thresholds, and WAF rate-limiting rules."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0029",
+            "AML.T0043"
+          ],
+          "controlTitles": [
+            "Denial of ML Service",
+            "Sponge Prompts & Attention Exhaustion"
+          ],
+          "requirementSummary": "Details techniques where adversaries craft computationally heavy inputs designed to maximize floating-point operations (FLOPs) and crash inference engines.",
+          "auditQuestion": "Are inference servers protected against sponge prompts that maximize quadratic attention calculations?",
+          "recommendedMitigation": "Cap input context length, enforce max output tokens, and enforce strict streaming response timeouts."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM10:2025"
+          ],
+          "controlTitles": [
+            "Unbounded Consumption"
+          ],
+          "requirementSummary": "Addresses risks where unconstrained resource consumption leads to denial of service, financial loss (\"denial of wallet\"), or degraded system performance.",
+          "auditQuestion": "Are strict limits imposed on input token length, output token generation, and recursive tool executions?",
+          "recommendedMitigation": "Implement multi-tier rate limiting, token bucket algorithms, and spend budget circuit breakers."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "FULL",
+          "controlIds": [
+            "BCR-02",
+            "IVS-07",
+            "AIS-08"
+          ],
+          "controlTitles": [
+            "Capacity & Availability Planning",
+            "DoS Mitigation",
+            "AI Compute Quotas"
+          ],
+          "requirementSummary": "Cloud infrastructure controls ensuring resilience against distributed denial of service and resource depletion.",
+          "auditQuestion": "Are cloud-hosted AI endpoints shielded behind enterprise DDoS mitigation and Web Application Firewalls?",
+          "recommendedMitigation": "Deploy Cloudflare / AWS Shield / Cloud Armor in front of all model gateway services."
+        }
+      }
+    },
+    {
+      "riskId": "risk-agent-goal-hijack",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MANAGE 2.4",
+            "MAP 4.1",
+            "GOVERN 1.2"
+          ],
+          "controlTitles": [
+            "Autonomous emergent risk mitigation",
+            "Agent goal alignment mapping",
+            "Accountability for autonomous systems"
+          ],
+          "requirementSummary": "Track and mitigate risks arising from autonomous agent goal drift, subtask deviation, and indirect manipulation during planning loops.",
+          "auditQuestion": "Are autonomous agents architected with immutable goal constraints and independent plan verification layers?",
+          "recommendedMitigation": "Implement supervisor-evaluator architectures where a separate privileged model validates subtask decomposition against the root goal."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "A.9.1",
+            "A.9.2",
+            "A.9.3"
+          ],
+          "controlTitles": [
+            "Human oversight of autonomous agents",
+            "Accountability for AI actions",
+            "Intervention & override capabilities"
+          ],
+          "requirementSummary": "Requires establishing human oversight mechanisms capable of detecting and halting unauthorized autonomous system behavior.",
+          "auditQuestion": "Can human operators inspect agent execution traces in real time and abort deviated workflows?",
+          "recommendedMitigation": "Provide real-time execution trace visualization and instant workflow termination triggers.",
+          "gapExplanation": "ISO 42001 requires oversight capabilities but lacks technical patterns for agent plan verification or goal stack immutability."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 14",
+            "Article 15",
+            "Article 9"
+          ],
+          "controlTitles": [
+            "Human oversight (Article 14)",
+            "Robustness against adversarial subversion",
+            "Risk management"
+          ],
+          "requirementSummary": "Article 14 requires that human overseers must remain aware of automation bias, understand system limitations, and be able to intervene or stop autonomous execution.",
+          "auditQuestion": "Is the agent interface designed to prevent the human operator from being deceived by a compromised agent plan?",
+          "recommendedMitigation": "Display transparent goal trees, highlight altered subtasks, and require human confirmation before executing high-impact actions."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "GAP",
+          "controlIds": [
+            "CC6.1",
+            "CC7.2"
+          ],
+          "controlTitles": [
+            "Logical access",
+            "Security monitoring"
+          ],
+          "requirementSummary": "Monitors system logs and enforces access controls, but has no concept of autonomous goal trees or agentic planning loops.",
+          "auditQuestion": "Are agent execution logs captured in centralized SIEM systems for forensic review?",
+          "recommendedMitigation": "Stream structured agent reasoning traces and tool execution events into centralized security logging.",
+          "gapExplanation": "Standard SOC 2 auditing does not evaluate agentic planning algorithms or autonomous goal divergence vulnerabilities."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0051",
+            "AML.T0040"
+          ],
+          "controlTitles": [
+            "Subversion of Agentic Planning",
+            "Adversarial Goal Injection"
+          ],
+          "requirementSummary": "Analyzes adversarial methods for altering agent goal hierarchies, injecting false subtasks, and exploiting autonomous execution loops.",
+          "auditQuestion": "Is the agent tested against indirect prompt injections embedded in retrieved web pages or documents that attempt goal alteration?",
+          "recommendedMitigation": "Sandbox retrieved external text into untrusted data channels that cannot modify the system instruction memory."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM06:2025 / Agent Security"
+          ],
+          "controlTitles": [
+            "Excessive Agency & Autonomous Goal Hijacking"
+          ],
+          "requirementSummary": "Detailed guidance on preventing autonomous agent subversion, goal poisoning, and unauthorized tool execution.",
+          "auditQuestion": "Is the agent’s root objective protected from in-context overwriting by intermediary tool outputs?",
+          "recommendedMitigation": "Store root goals in immutable memory structures outside the dynamic conversational context window."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "AIS-06",
+            "IAM-07"
+          ],
+          "controlTitles": [
+            "Autonomous Agent Security",
+            "Privileged Action Verification"
+          ],
+          "requirementSummary": "Cloud controls governing autonomous agent authorizations and runtime boundary enforcement.",
+          "auditQuestion": "Are agent tool invocations subjected to policy-as-code validation before execution against cloud infrastructure?",
+          "recommendedMitigation": "Integrate Open Policy Agent (OPA) / Cedar authorization gates on all agent tool execution endpoints."
+        }
+      }
+    },
+    {
+      "riskId": "risk-multi-agent-cascade",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "GOVERN 1.2",
+            "MANAGE 2.4",
+            "MAP 3.1"
+          ],
+          "controlTitles": [
+            "Inter-system accountability",
+            "Cascading risk management",
+            "Interconnected AI system mapping"
+          ],
+          "requirementSummary": "Map and govern inter-agent communication channels, prevent cascading failure across interconnected models, and enforce zero-trust interfaces.",
+          "auditQuestion": "Are inter-agent communication boundaries protected by zero-trust validation rather than implicit trust?",
+          "recommendedMitigation": "Require cryptographic message signing (mTLS + JWT) and independent input sanitization between agent swarm nodes."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "A.6.2.8",
+            "A.8.4"
+          ],
+          "controlTitles": [
+            "Security of interconnected AI components",
+            "Integration of AI sub-systems"
+          ],
+          "requirementSummary": "Requires establishing secure interfaces and risk treatment plans for interconnected AI components and external sub-systems.",
+          "auditQuestion": "Are interfaces between internal AI agents documented in the system architecture and covered by security controls?",
+          "recommendedMitigation": "Document inter-agent data flow diagrams and define strict interface schemas for all agent messages.",
+          "gapExplanation": "ISO 42001 covers system interfaces generally but lacks multi-agent swarm consensus or privilege escalation threat models."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 15",
+            "Article 9",
+            "Article 12"
+          ],
+          "controlTitles": [
+            "Systemic resilience & cybersecurity",
+            "Cascading risk assessment",
+            "Comprehensive logging across components"
+          ],
+          "requirementSummary": "Requires high-risk AI architectures composed of multiple components to maintain end-to-end cybersecurity, prevent cascading failures, and log all inter-component interactions.",
+          "auditQuestion": "Are all inter-agent messages logged with timestamps and component IDs to enable full trace reconstruction during audits?",
+          "recommendedMitigation": "Implement distributed tracing (e.g. OpenTelemetry for AI) recording all inter-agent messages and decision provenance."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "CC6.6",
+            "CC6.7",
+            "CC7.2"
+          ],
+          "controlTitles": [
+            "Boundary protection between components",
+            "Data transmission encryption",
+            "Security event monitoring"
+          ],
+          "requirementSummary": "Requires encryption in transit and boundary protection between internal application tiers and microservices.",
+          "auditQuestion": "Is all inter-agent traffic encrypted in transit using TLS 1.3 with mutual authentication?",
+          "recommendedMitigation": "Deploy service mesh with mTLS and per-agent identity tokens.",
+          "gapExplanation": "SOC 2 validates network transport encryption and boundary segmentation, not semantic message trust or persona masquerading."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0054",
+            "AML.T0040"
+          ],
+          "controlTitles": [
+            "Multi-Agent Privilege Escalation",
+            "Lateral Movement in AI Swarms"
+          ],
+          "requirementSummary": "Analyzes techniques where compromising a low-privileged worker agent allows lateral movement and privilege escalation to supervisor agents.",
+          "auditQuestion": "Is the supervisor agent configured to independently re-verify claims and data from subordinate worker agents?",
+          "recommendedMitigation": "Enforce independent verification and least-privilege persona segregation across all agent tiers."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "Agent Security Addendum"
+          ],
+          "controlTitles": [
+            "Multi-Agent Trust Exploitation"
+          ],
+          "requirementSummary": "Guidance on eliminating implicit trust in multi-agent orchestration frameworks (LangGraph, CrewAI, AutoGen).",
+          "auditQuestion": "Are agent communication payloads validated against strict schema definitions before processing by downstream agents?",
+          "recommendedMitigation": "Enforce JSON Schema validation on all inter-agent messages and reject natural language commands in data fields."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "AIS-06",
+            "IAM-03"
+          ],
+          "controlTitles": [
+            "Multi-Agent Mesh Security",
+            "Service-to-Service Authentication"
+          ],
+          "requirementSummary": "Cloud security controls requiring mutual authentication and authorization for inter-service communications.",
+          "auditQuestion": "Are individual AI agents assigned distinct cloud service principals with fine-grained RBAC roles?",
+          "recommendedMitigation": "Assign separate IAM service accounts to each agent persona with minimum required resource permissions."
+        }
+      }
+    },
+    {
+      "riskId": "risk-memory-poisoning",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MANAGE 2.2",
+            "MAP 3.2",
+            "MEASURE 2.5"
+          ],
+          "controlTitles": [
+            "Data integrity in persistent state",
+            "Memory dependency mapping",
+            "Privacy in long-term stores"
+          ],
+          "requirementSummary": "Ensure that persistent conversational memory, scratchpads, and vector stores are protected from adversarial tampering and unauthorized state persistence.",
+          "auditQuestion": "Are writes to long-term agent memory stores subjected to automated safety classification and user confirmation?",
+          "recommendedMitigation": "Implement memory write validators, require explicit user approval for persistent facts, and provide memory rollback tools."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "FULL",
+          "controlIds": [
+            "A.6.2.2",
+            "A.6.2.6",
+            "A.7.4"
+          ],
+          "controlTitles": [
+            "Data quality for AI memory",
+            "Data provenance and modification tracking",
+            "Privacy impact in memory stores"
+          ],
+          "requirementSummary": "Requires establishing data provenance, modification audit trails, and privacy compliance for all persistent AI data stores.",
+          "auditQuestion": "Is there an audit log recording when, why, and by whom new facts were added to the AI long-term memory store?",
+          "recommendedMitigation": "Maintain immutable memory changelogs with source message attribution and deletion capabilities."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 10",
+            "Article 12",
+            "Article 15"
+          ],
+          "controlTitles": [
+            "Data governance in persistent state",
+            "Logging of state modifications",
+            "Cybersecurity against persistent tampering"
+          ],
+          "requirementSummary": "Mandates strict data governance for all ongoing data collections, logging of system state changes, and protection against unauthorized data modifications.",
+          "auditQuestion": "Does the system allow users to inspect, correct, and delete personal information stored in the AI’s persistent memory (GDPR Art. 17 alignment)?",
+          "recommendedMitigation": "Provide a user-facing memory management dashboard enabling inspection and one-click erasure of stored memory records."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "FULL",
+          "controlIds": [
+            "CC6.1",
+            "CC6.3",
+            "CC6.6",
+            "C1.2"
+          ],
+          "controlTitles": [
+            "Access control on persistent stores",
+            "Segregation of memory data",
+            "Boundary protection",
+            "Data disposal"
+          ],
+          "requirementSummary": "Requires customer data stored in persistent repositories to be segregated by tenant, access-controlled, and purgeable upon request.",
+          "auditQuestion": "Is persistent agent memory strictly partitioned by user/tenant ID with cryptographic separation?",
+          "recommendedMitigation": "Store memory vectors in tenant-partitioned database tables with automated TTL expiration."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0043",
+            "AML.T0020"
+          ],
+          "controlTitles": [
+            "Episodic Memory Tampering",
+            "Poison Persistent Context"
+          ],
+          "requirementSummary": "Details adversary tactics aimed at injecting backdoors or false instructions into persistent memory stores to influence future user sessions.",
+          "auditQuestion": "Are memories stored across sessions sanitized to prevent cross-session prompt injection attacks?",
+          "recommendedMitigation": "Scan memory items with safety guardrail models before writing to and upon retrieving from long-term storage."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "Agentic Memory Vulnerabilities"
+          ],
+          "controlTitles": [
+            "Persistent Memory Poisoning"
+          ],
+          "requirementSummary": "Guidance on securing episodic, semantic, and working memory in autonomous agent frameworks.",
+          "auditQuestion": "Are agent scratchpads and memory embeddings isolated between user sessions to prevent cross-user contamination?",
+          "recommendedMitigation": "Enforce strict user-session boundaries on all memory retrieval queries."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "DSP-08",
+            "AIS-05"
+          ],
+          "controlTitles": [
+            "Data Retention & Disposal",
+            "AI Memory Protection"
+          ],
+          "requirementSummary": "Cloud data protection controls requiring defined retention periods and secure disposal of AI conversation histories.",
+          "auditQuestion": "Are data retention policies enforced with automated purging of obsolete agent conversation memories?",
+          "recommendedMitigation": "Configure automated lifecycle policies to archive or delete inactive memory records."
+        }
+      }
+    },
+    {
+      "riskId": "risk-sandbox-breakout",
+      "mappings": {
+        "nist-ai-rmf": {
+          "frameworkId": "nist-ai-rmf",
+          "coverage": "FULL",
+          "controlIds": [
+            "MANAGE 2.4",
+            "MEASURE 2.7",
+            "GOVERN 3.1"
+          ],
+          "controlTitles": [
+            "Runtime execution containment",
+            "Infrastructure vulnerability testing",
+            "Technical controls on execution environments"
+          ],
+          "requirementSummary": "Implement strict virtualization, microVM sandboxing, and network egress isolation for all dynamic code execution environments utilized by AI models.",
+          "auditQuestion": "Are AI code execution environments isolated using microVMs (e.g., Firecracker / gVisor) with blocked access to host resources and metadata endpoints?",
+          "recommendedMitigation": "Run all user-generated or model-generated code in ephemeral, non-root microVMs with disabled network egress by default."
+        },
+        "iso-42001": {
+          "frameworkId": "iso-42001",
+          "coverage": "PARTIAL",
+          "controlIds": [
+            "A.6.2.8",
+            "A.7.2"
+          ],
+          "controlTitles": [
+            "Security of AI computing environments",
+            "Technical risk assessment of code execution"
+          ],
+          "requirementSummary": "Requires establishing robust operational security controls for all computing environments and infrastructure hosting AI systems.",
+          "auditQuestion": "Are code execution engines subjected to regular penetration testing and vulnerability assessments?",
+          "recommendedMitigation": "Conduct automated container escape testing and enforce least privilege in container configurations.",
+          "gapExplanation": "ISO 42001 requires secure computing environments but relies on traditional virtualization security standards for container hardening."
+        },
+        "eu-ai-act": {
+          "frameworkId": "eu-ai-act",
+          "coverage": "FULL",
+          "controlIds": [
+            "Article 15",
+            "Article 9"
+          ],
+          "controlTitles": [
+            "Cybersecurity & infrastructure resilience",
+            "Risk mitigation against technical vulnerabilities"
+          ],
+          "requirementSummary": "High-risk AI systems must be designed and developed with appropriate cybersecurity safeguards to prevent unauthorized access, tampering, or breakout.",
+          "auditQuestion": "Is the code execution environment architected to prevent lateral movement or unauthorized access to corporate networks?",
+          "recommendedMitigation": "Implement network segmentation, egress proxies, and strict resource quotas (CPU, memory, disk, network bandwidth)."
+        },
+        "soc2": {
+          "frameworkId": "soc2",
+          "coverage": "FULL",
+          "controlIds": [
+            "CC6.1",
+            "CC6.6",
+            "CC6.8",
+            "CC7.1"
+          ],
+          "controlTitles": [
+            "Logical boundary protection",
+            "Network perimeter isolation",
+            "Malicious code execution prevention",
+            "Infrastructure monitoring"
+          ],
+          "requirementSummary": "Requires boundary protection, network segmentation, and virtualization controls preventing unauthorized code execution from compromising the host.",
+          "auditQuestion": "Are code interpreter containers isolated from the internal production network and restricted from accessing cloud metadata services (169.254.169.254)?",
+          "recommendedMitigation": "Block 169.254.169.254 in iptables, enforce IMDSv2 with hop limit 1, and run containers with read-only root filesystems."
+        },
+        "mitre-atlas": {
+          "frameworkId": "mitre-atlas",
+          "coverage": "FULL",
+          "controlIds": [
+            "AML.T0024",
+            "AML.T0040"
+          ],
+          "controlTitles": [
+            "Execution via Sandboxed Interpreter",
+            "Container Escape from ML Host"
+          ],
+          "requirementSummary": "Details tactics where adversaries craft malicious Python/shell payloads designed to escape containers, exploit kernel bugs, or steal cloud credentials.",
+          "auditQuestion": "Are interpreter environments monitored for anomalous syscalls (e.g. via eBPF / Falco) and container breakout attempts?",
+          "recommendedMitigation": "Deploy runtime security agents (eBPF Falco) alerting on suspicious syscalls (ptrace, mount, raw socket creation)."
+        },
+        "owasp-llm": {
+          "frameworkId": "owasp-llm",
+          "coverage": "FULL",
+          "controlIds": [
+            "LLM05 / Agent Sandboxing"
+          ],
+          "controlTitles": [
+            "Code Execution Sandboxing & Container Isolation"
+          ],
+          "requirementSummary": "Guidance on securing code interpreter tools, limiting filesystem access, disabling unnecessary syscalls (seccomp), and preventing SSRF.",
+          "auditQuestion": "Are code execution tools restricted to stateless, ephemeral environments that are destroyed immediately after execution?",
+          "recommendedMitigation": "Use serverless microVM sandboxes with 30-second execution timeouts and zero persistent disk access."
+        },
+        "csa-ccm-ai": {
+          "frameworkId": "csa-ccm-ai",
+          "coverage": "FULL",
+          "controlIds": [
+            "IVS-06",
+            "DCS-01",
+            "AIS-08"
+          ],
+          "controlTitles": [
+            "Container & Workload Security",
+            "Virtualization Isolation",
+            "AI Execution Sandboxing"
+          ],
+          "requirementSummary": "Cloud virtualization controls requiring robust isolation, vulnerability patching, and configuration hardening for containerized workloads.",
+          "auditQuestion": "Are container base images scanned for vulnerabilities and built on minimal scratch/distroless bases?",
+          "recommendedMitigation": "Use distroless or minimal Alpine images, drop all Linux capabilities (`CAP_DROP_ALL`), and enforce non-root execution."
+        }
+      }
+    }
+  ]
+}

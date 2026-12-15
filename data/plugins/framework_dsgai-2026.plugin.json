@@ -1,0 +1,262 @@
+{
+  "id": "dsgai-2026",
+  "name": "DSGAI 2026 (Datenschutz & Datensicherheit in KI 2026)",
+  "shortName": "DSGAI 2026",
+  "type": "FRAMEWORK",
+  "category": "Regulatory",
+  "categoryKey": "REGULATORY_LEGAL",
+  "categoryLabel": "Verbindliche KI-Gesetze & Regulatorik",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "CRITICAL_LEGAL",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Der maßgebliche Standard für DSGVO-konformen KI-Betrieb 2026: Vektorsicherheit, RAG-Mandantenisolierung, Embedding Inversion, Machine Unlearning und PII-Minimierung.",
+  "version": "2026 Referenzkatalog",
+  "organization": "EU-Datenschutzbehörden & Bitkom AI Privacy Taskforce",
+  "author": "EU-Datenschutzbehörden & Bitkom AI Privacy Taskforce",
+  "description": "Spezifischer Prüf- und Anforderungskatalog für Datenschutz, Betroffenenrechte (Art. 17 DSGVO), RAG-Zugriffssteuerung, Vektor-Inversion und unzulässige biometrische Verarbeitung in KI-Systemen.",
+  "badgeColor": "emerald",
+  "totalControlsCount": 28,
+  "officialUrl": "https://edpb.europa.eu/",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für DSGAI 2026 (Datenschutz & Datensicherheit in KI 2026).",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.694Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-INJ-01",
+        "DSGAI-DLP-03"
+      ],
+      "controlTitles": [
+        "Schutz vor Prompt-gestützter DSGVO-Exfiltration",
+        "Ingress-Filterung für personenbezogene Daten"
+      ],
+      "requirementSummary": "Verhindert das Auslesen von Trainingsdaten und Nutzerkontexten über manipulierte Eingaben gemäß Art. 32 DSGVO.",
+      "auditQuestion": "Wird verhindert, dass über Prompt Injections unbefugt auf geschützte Personendaten in RAG-Kontexten zugegriffen wird?",
+      "recommendedMitigation": "Strikte Trennung von Systeminstruktionen und Daten sowie Zero-Data-Retention Filter."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-PII-01",
+        "DSGAI-VEC-02"
+      ],
+      "controlTitles": [
+        "Lückenlose PII-Anonymisierung",
+        "Vektor-Verschlüsselung & Mandantentrennung"
+      ],
+      "requirementSummary": "Verlangt automatisierte Schwärzung personenbezogener Daten vor dem Schreiben in Vektorspeicher und bei der Modellausgabe.",
+      "auditQuestion": "Sind Ingress- und Egress-DLP-Filter aktiv, um Sozialversicherungsnummern, Passwörter und Klarnamen zu maskieren?",
+      "recommendedMitigation": "Integration von Presidio DLP und mandantenspezifischen Verschlüsselungsschlüsseln."
+    },
+    "risk-supply-chain": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-SUP-01",
+        "DSGAI-AVV-02"
+      ],
+      "controlTitles": [
+        "Prüfung von Drittanbieter-Modellen",
+        "AV-Verträge & Zero-Data-Retention"
+      ],
+      "requirementSummary": "Verpflichtender Nachweis von Auftragsverarbeitungsverträgen mit Zero-Data-Retention für externe Modellanbieter.",
+      "auditQuestion": "Ist sichergestellt, dass externe Modellanbieter die übertragenen Prompts nicht für eigene Trainingszwecke nutzen?",
+      "recommendedMitigation": "Abschluss formaler DPA mit Zero-Data-Retention Vereinbarung."
+    },
+    "risk-data-model-poisoning": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-POI-01"
+      ],
+      "controlTitles": [
+        "Integrität von Trainingskorpora"
+      ],
+      "requirementSummary": "Gewährleistung unmanipulierter Datenquellen zum Schutz der Betroffenen vor fehlerhaften automatisierten Profilings.",
+      "auditQuestion": "Werden Trainingsdaten auf unzulässige personenbezogene Verzerrungen geprüft?",
+      "recommendedMitigation": "Statistische Ausreißeranalysen und Bias-Audits vor Feintuning."
+    },
+    "risk-vector-rag-weakness": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-VEC-01",
+        "DSGAI-RAG-02"
+      ],
+      "controlTitles": [
+        "Mandantenisolierung in Vektordatenbanken",
+        "RAG-Zugriffskontrollen"
+      ],
+      "requirementSummary": "Zwingende Durchsetzung von Row-Level Security und ACL-Prüfung bei jeder Vektorsuche.",
+      "auditQuestion": "Wird verhindert, dass ein Nutzer Vektor-Ergebnisse aus Dokumenten erhält, für die er keine Leserechte besitzt?",
+      "recommendedMitigation": "Dual-Layer ACL-Validierung vor und nach der Vektorähnlichkeitssuche."
+    },
+    "risk-memory-poisoning": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-MEM-01"
+      ],
+      "controlTitles": [
+        "Speicherbegrenzung & Betroffenenrechte im KI-Gedächtnis"
+      ],
+      "requirementSummary": "Ermöglicht das Einsehen, Korrigieren und Löschen von personenbezogenen Daten im Agenten-Gedächtnis (Art. 17 DSGVO).",
+      "auditQuestion": "Können Nutzer ihre im Langzeitgedächtnis gespeicherten Daten jederzeit löschen?",
+      "recommendedMitigation": "Nutzer-Dashboard zur Verwaltung und Bereinigung von Memory-Einträgen."
+    },
+    "risk-vector-inversion": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-VEC-01",
+        "DSGAI-ART32"
+      ],
+      "controlTitles": [
+        "Vektor-Inversions-Schutz & Verschlüsselung",
+        "Sicherheit der Verarbeitung (Art. 32 DSGVO)"
+      ],
+      "requirementSummary": "Da semantische Embeddings rekonstruierbar sind, verlangt DSGAI 2026 PII-Scrubbing VOR der Vektorerzeugung.",
+      "auditQuestion": "Werden personenbezogene Daten vor der Berechnung von Embeddings vollständig maskiert oder anonymisiert?",
+      "recommendedMitigation": "Ingress-DLP-Filterung vor Vektorisierung und Verschlüsselung von Vektor-Indizes."
+    },
+    "risk-rag-cross-tenant-leak": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-RAG-01",
+        "DSGAI-ART24"
+      ],
+      "controlTitles": [
+        "Strikte Mandantentrennung in RAG-Pipelines",
+        "Verantwortlichkeit des Verantwortlichen"
+      ],
+      "requirementSummary": "Zwingende kryptografische Mandanten- und Berechtigungsprüfung vor Kontextinjektion.",
+      "auditQuestion": "Wird verhindert, dass Vektor-Suchen Dokumente aus anderen Abteilungen oder Mandanten zurückgeben?",
+      "recommendedMitigation": "Row-Level Security (RLS) und signierte Tenant-Filter in jeder Vektor-Query."
+    },
+    "risk-model-memorization-pii": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-MEM-02",
+        "DSGAI-ART5"
+      ],
+      "controlTitles": [
+        "Memorization-Vermeidung & Datenminimierung",
+        "Grundsätze der Verarbeitung"
+      ],
+      "requirementSummary": "Verhinderung von wörtlicher Speicherung und Wiedergabe seltener PII-Sequenzen aus Trainingsdaten.",
+      "auditQuestion": "Wird das Feintuning mit DP-SGD (Differentially Private SGD) oder Deduplizierung durchgeführt?",
+      "recommendedMitigation": "Pre-Training De-Duplizierung und Ausgangs-DLP-Filter gegen PII-Muster."
+    },
+    "risk-telemetry-prompt-leak": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-LOG-01",
+        "DSGAI-ART5-1E"
+      ],
+      "controlTitles": [
+        "Datenschutzfreundliches Audit-Logging",
+        "Speicherbegrenzung"
+      ],
+      "requirementSummary": "Verschlüsselte Speicherung von Inferenz-Logs mit automatisierter PII-Maskierung und Löschung nach max. 90 Tagen.",
+      "auditQuestion": "Werden Nutzer-Prompts vor dem Schreiben in Monitoring-Tools anonymisiert?",
+      "recommendedMitigation": "Automatisierte PII-Maskierung vor Log-Ingestion und definierte Haltedauern (TTL)."
+    },
+    "risk-biometric-profiling": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-BIO-01",
+        "DSGAI-ART9"
+      ],
+      "controlTitles": [
+        "Verbot biometrischer Kategorisierung & Emotionserkennung",
+        "Besondere Kategorien von Daten"
+      ],
+      "requirementSummary": "Strikte Durchsetzung des Verbots unzulässiger biometrischer Fernidentifikation und Emotionserkennung.",
+      "auditQuestion": "Ist das System frei von verbotener Emotionserkennung am Arbeitsplatz oder im öffentlichen Raum?",
+      "recommendedMitigation": "Grundrechte-Folgenabschätzung (FRIA) und technische Sperren gegen Remote Identification."
+    },
+    "risk-shadow-ai-egress": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-SHADOW-01",
+        "DSGAI-ART44"
+      ],
+      "controlTitles": [
+        "Schatten-KI & Drittlandstransfer-Prävention",
+        "Internationale Datentransfers"
+      ],
+      "requirementSummary": "Zentrales Enterprise AI Gateway zur Blockade unautorisierter Cloud-Modellaufrufe.",
+      "auditQuestion": "Werden direkte API-Aufrufe an externe LLM-Provider über ein zentrales Sicherheits-Gateway geroutet?",
+      "recommendedMitigation": "Domain-Whitelisting und Zero-Data-Retention AV-Verträge nach Art. 28 DSGVO."
+    },
+    "risk-machine-unlearning-deficit": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-UNLEARN-01",
+        "DSGAI-ART17"
+      ],
+      "controlTitles": [
+        "Machine Unlearning & Recht auf Löschung",
+        "Recht auf Löschung (Art. 17)"
+      ],
+      "requirementSummary": "Fähigkeit zur Entfernung personenbezogener Daten aus Modellgewichten oder LoRA-Adaptern.",
+      "auditQuestion": "Ist die Architektur modular aufgebaut (z.B. LoRA / RAG), sodass Daten gelöscht werden können, ohne das Basismodell neu trainieren zu müssen?",
+      "recommendedMitigation": "Auslagerung variabler Fakten in RAG-Speicher und verwerfbare LoRA-Adapter."
+    },
+    "risk-lora-checkpoint-leak": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-CHECK-01"
+      ],
+      "controlTitles": [
+        "Sicherung von Modell-Checkpoints & LoRA-Adaptern"
+      ],
+      "requirementSummary": "Verschlüsselung und IAM-Zugriffsschutz für Feintuning-Adapter in Modell-Registries.",
+      "auditQuestion": "Werden Modellgewichte und LoRA-Checkpoints verschlüsselt und in privaten Repositories gehalten?",
+      "recommendedMitigation": "Private Enterprise Registries mit Signaturprüfung (Cosign/Sigstore)."
+    },
+    "risk-prompt-exfiltration-gdpr": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-EXFIL-01",
+        "DSGAI-ART33"
+      ],
+      "controlTitles": [
+        "Schutz vor automatisierter Massenexfiltration",
+        "Meldung von Verletzungen"
+      ],
+      "requirementSummary": "Ratenbegrenzung und Mengengrenzen für PII in Modellausgaben zur Verhinderung von Scraping.",
+      "auditQuestion": "Sind Obergrenzen für die Ausgabe personenbezogener Daten pro Inferenz-Antwort aktiv?",
+      "recommendedMitigation": "Automatische Alarme und Drosselung bei repetitiven Abfragen nach Personendaten."
+    },
+    "risk-multimodal-purpose-limitation": {
+      "frameworkId": "dsgai-2026",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSGAI-MULTI-01",
+        "DSGAI-ART5-1B"
+      ],
+      "controlTitles": [
+        "Zweckbindung bei multimodaler Inferenz",
+        "Zweckbindung"
+      ],
+      "requirementSummary": "Automatische Vorfilterung (Background Blurring) bei Video- und Audio-Eingaben.",
+      "auditQuestion": "Werden nicht zweckrelevante Hintergrundinformationen (z.B. Gesichter im Hintergrund) vor Modellübergabe geschwärzt?",
+      "recommendedMitigation": "Privacy by Default Vorfilterung und sofortiges Verwerfen von Rohdaten."
+    }
+  }
+}

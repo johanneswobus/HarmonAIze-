@@ -1,0 +1,275 @@
+{
+  "id": "iso-42001",
+  "name": "ISO/IEC 42001:2023 KI-Managementsystem (AIMS)",
+  "shortName": "ISO 42001",
+  "type": "FRAMEWORK",
+  "category": "Industry Standard",
+  "categoryKey": "MANAGEMENT_GOVERNANCE",
+  "categoryLabel": "Zertifizierbare KI-Governance & AIMS",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Der weltweit erste und einzige international zertifizierbare Management-Standard für KI. Zentraler Nachweis für Enterprise-Governance und vertrauenswürdigen KI-Einsatz.",
+  "version": "2023",
+  "organization": "ISO / IEC JTC 1/SC 42",
+  "author": "ISO / IEC JTC 1/SC 42",
+  "description": "Weltweit erster zertifizierbarer Managementsystem-Standard für Künstliche Intelligenz (AIMS). Definiert konkrete Anforderungen und Kontrollen (Anhang A) für ethische, sichere und transparente KI-Nutzung.",
+  "badgeColor": "emerald",
+  "totalControlsCount": 38,
+  "officialUrl": "https://www.iso.org/standard/81230.html",
+  "reviewStatus": "UNREVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Initialer Standard-Import. Zwingend: Freigabe durch Lead Auditor vor Konformitätsbewertung erforderlich.",
+  "isActive": true,
+  "importedAt": "2026-09-10T07:02:47.401Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "iso-42001",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "A.6.2.8",
+        "A.7.2",
+        "A.7.3"
+      ],
+      "controlTitles": [
+        "Security of AI systems",
+        "AI risk assessment methodology",
+        "Risk treatment for AI operations"
+      ],
+      "requirementSummary": "Establish security objectives and controls specific to AI system vulnerabilities, but lacks explicit normative technical guardrail prescriptions for LLM prompt syntax.",
+      "auditQuestion": "Are prompt-based adversarial attacks documented in the AI risk treatment plan with verified operational safeguards?",
+      "recommendedMitigation": "Map general A.6.2.8 controls to prompt-specific sanitization policies and delimiter integrity validation.",
+      "gapExplanation": "ISO 42001 provides the management system framework but relies on organization-defined baseline controls for prompt syntax parsing."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "iso-42001",
+      "coverage": "FULL",
+      "controlIds": [
+        "A.6.2.2",
+        "A.6.2.6",
+        "A.7.4"
+      ],
+      "controlTitles": [
+        "Data quality for AI systems",
+        "Data provenance",
+        "Privacy impact assessment for AI"
+      ],
+      "requirementSummary": "Mandates strict policies on training data provenance, data minimization, and prevention of confidential data retention in model artifacts.",
+      "auditQuestion": "Is there a formal record of data categories ingested into training and RAG vector stores with privacy compliance signoff?",
+      "recommendedMitigation": "Implement automated data classification pipelines and purge procedures for stored embeddings."
+    },
+    "risk-supply-chain": {
+      "frameworkId": "iso-42001",
+      "coverage": "FULL",
+      "controlIds": [
+        "A.8.1",
+        "A.8.2",
+        "A.8.4"
+      ],
+      "controlTitles": [
+        "Suppliers of AI systems",
+        "Third-party data sources",
+        "Integration of external AI components"
+      ],
+      "requirementSummary": "Formal supplier relationship management covering AI component provenance, security audits, and SLAs for external model APIs.",
+      "auditQuestion": "Are third-party foundation model vendors assessed against the organization’s AI security baseline?",
+      "recommendedMitigation": "Incorporate AI-specific security clauses in vendor contracts and perform regular vendor risk audits."
+    },
+    "risk-data-model-poisoning": {
+      "frameworkId": "iso-42001",
+      "coverage": "FULL",
+      "controlIds": [
+        "A.6.2.2",
+        "A.6.2.3",
+        "A.6.2.6"
+      ],
+      "controlTitles": [
+        "Data quality for AI",
+        "Data acquisition and preparation",
+        "Data provenance and traceability"
+      ],
+      "requirementSummary": "Requires full lifecycle traceability of all datasets used in model training, fine-tuning, and continuous RLHF loops.",
+      "auditQuestion": "Can the provenance of every data point in the fine-tuning dataset be traced to an authorized, verified source?",
+      "recommendedMitigation": "Maintain immutable audit logs of dataset versions and training pipeline steps."
+    },
+    "risk-improper-output-handling": {
+      "frameworkId": "iso-42001",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "A.6.2.8",
+        "A.9.2"
+      ],
+      "controlTitles": [
+        "Security of AI systems",
+        "Impact assessment of AI outputs"
+      ],
+      "requirementSummary": "General security controls requiring secure interfaces between AI systems and downstream software components.",
+      "auditQuestion": "Are downstream integration boundaries protected against untrusted data streams generated by the AI model?",
+      "recommendedMitigation": "Apply traditional secure coding guidelines (OWASP ASVS) to all LLM output ingestion points.",
+      "gapExplanation": "ISO 42001 does not specifically enumerate web/system vulnerabilities (XSS, SSRF, SQLi) originating from generative text."
+    },
+    "risk-excessive-agency": {
+      "frameworkId": "iso-42001",
+      "coverage": "FULL",
+      "controlIds": [
+        "A.9.1",
+        "A.9.2",
+        "A.9.3"
+      ],
+      "controlTitles": [
+        "Human oversight mechanisms",
+        "Accountability for AI decisions",
+        "Intervention and override capabilities"
+      ],
+      "requirementSummary": "Explicit requirements for human oversight, intervention, operational override, and clear delegation of authority for AI systems.",
+      "auditQuestion": "Does the organization maintain documented procedures and technical capabilities for humans to override autonomous agent actions?",
+      "recommendedMitigation": "Provide real-time kill switches and operational pause mechanisms for autonomous agent pipelines."
+    },
+    "risk-system-prompt-leakage": {
+      "frameworkId": "iso-42001",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "A.6.2.8",
+        "A.7.2"
+      ],
+      "controlTitles": [
+        "Protection of AI assets",
+        "Intellectual property risk assessment"
+      ],
+      "requirementSummary": "Requires organizations to protect AI-related intellectual property and assets from unauthorized extraction or replication.",
+      "auditQuestion": "Is the confidentiality of proprietary system prompts and model instructions formally classified as an organizational asset?",
+      "recommendedMitigation": "Enforce prompt version control, code obfuscation, and backend parameter separation.",
+      "gapExplanation": "Treats system prompts as general software IP rather than addressing conversational extraction vulnerabilities directly."
+    },
+    "risk-vector-rag-weakness": {
+      "frameworkId": "iso-42001",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "A.6.2.6",
+        "A.6.2.8"
+      ],
+      "controlTitles": [
+        "Data provenance and traceability",
+        "Security of AI infrastructure"
+      ],
+      "requirementSummary": "Ensures data provenance and security for all databases feeding AI models, including vector search stores.",
+      "auditQuestion": "Are vector databases included in the organization’s asset inventory and audited for access controls?",
+      "recommendedMitigation": "Implement role-based access control (RBAC) and audit logging on vector database clusters.",
+      "gapExplanation": "ISO 42001 covers database security generally but does not address mathematical embedding inversion or vector similarity poisoning."
+    },
+    "risk-misinformation-hallucination": {
+      "frameworkId": "iso-42001",
+      "coverage": "FULL",
+      "controlIds": [
+        "A.6.2.2",
+        "A.9.2",
+        "A.9.3"
+      ],
+      "controlTitles": [
+        "Data quality and factual baseline",
+        "Evaluation of AI system output",
+        "Human verification of critical decisions"
+      ],
+      "requirementSummary": "Requires establishing performance baselines, continuous monitoring of output quality, and human verification in high-consequence domains.",
+      "auditQuestion": "Is there a formal process for logging and correcting erroneous model generations reported by users or evaluators?",
+      "recommendedMitigation": "Establish a feedback loop with domain experts to flag and correct hallucinated responses."
+    },
+    "risk-unbounded-consumption": {
+      "frameworkId": "iso-42001",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "A.6.2.8",
+        "A.7.2"
+      ],
+      "controlTitles": [
+        "Security and availability of AI systems",
+        "Operational risk assessment"
+      ],
+      "requirementSummary": "Requires maintaining the availability and operational stability of AI systems under peak and abnormal loads.",
+      "auditQuestion": "Is system availability monitored with documented disaster recovery and capacity management plans?",
+      "recommendedMitigation": "Implement auto-scaling, queue management, and grace periods for model inference clusters.",
+      "gapExplanation": "ISO 42001 addresses availability generally, but specific LLM sponge prompt attacks require algorithmic resource bounding."
+    },
+    "risk-agent-goal-hijack": {
+      "frameworkId": "iso-42001",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "A.9.1",
+        "A.9.2",
+        "A.9.3"
+      ],
+      "controlTitles": [
+        "Human oversight of autonomous agents",
+        "Accountability for AI actions",
+        "Intervention & override capabilities"
+      ],
+      "requirementSummary": "Requires establishing human oversight mechanisms capable of detecting and halting unauthorized autonomous system behavior.",
+      "auditQuestion": "Can human operators inspect agent execution traces in real time and abort deviated workflows?",
+      "recommendedMitigation": "Provide real-time execution trace visualization and instant workflow termination triggers.",
+      "gapExplanation": "ISO 42001 requires oversight capabilities but lacks technical patterns for agent plan verification or goal stack immutability."
+    },
+    "risk-multi-agent-cascade": {
+      "frameworkId": "iso-42001",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "A.6.2.8",
+        "A.8.4"
+      ],
+      "controlTitles": [
+        "Sicherheit vernetzter KI-Komponenten"
+      ],
+      "requirementSummary": "Verlangt Risikobehandlungspläne für vernetzte KI-Subsysteme.",
+      "auditQuestion": "Sind die Schnittstellen zwischen Agenten-Knoten dokumentiert und durch Sicherheitsrichtlinien geschützt?",
+      "recommendedMitigation": "Schema-Validierung für alle internen JSON/RPC-Nachrichten."
+    },
+    "risk-memory-poisoning": {
+      "frameworkId": "iso-42001",
+      "coverage": "FULL",
+      "controlIds": [
+        "A.6.2.2",
+        "A.6.2.6",
+        "A.7.4"
+      ],
+      "controlTitles": [
+        "Data quality for AI memory",
+        "Data provenance and modification tracking",
+        "Privacy impact in memory stores"
+      ],
+      "requirementSummary": "Requires establishing data provenance, modification audit trails, and privacy compliance for all persistent AI data stores.",
+      "auditQuestion": "Is there an audit log recording when, why, and by whom new facts were added to the AI long-term memory store?",
+      "recommendedMitigation": "Maintain immutable memory changelogs with source message attribution and deletion capabilities."
+    },
+    "risk-sandbox-breakout": {
+      "frameworkId": "iso-42001",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "A.6.2.8",
+        "A.7.2"
+      ],
+      "controlTitles": [
+        "Security of AI computing environments",
+        "Technical risk assessment of code execution"
+      ],
+      "requirementSummary": "Requires establishing robust operational security controls for all computing environments and infrastructure hosting AI systems.",
+      "auditQuestion": "Are code execution engines subjected to regular penetration testing and vulnerability assessments?",
+      "recommendedMitigation": "Conduct automated container escape testing and enforce least privilege in container configurations.",
+      "gapExplanation": "ISO 42001 requires secure computing environments but relies on traditional virtualization security standards for container hardening."
+    },
+    "risk-rag-cross-tenant-leak": {
+      "frameworkId": "iso-42001",
+      "coverage": "FULL",
+      "controlIds": [
+        "A.6.2.8",
+        "A.7.4"
+      ],
+      "controlTitles": [
+        "Zugriffskontrolle für KI-Datenbanken",
+        "Datenschutz-Folgenabschätzung"
+      ],
+      "requirementSummary": "Formelle Zugriffsbeschränkungen für Wissensdatenbanken in KI-Systemen.",
+      "auditQuestion": "Sind Mandantenfilter durch automatisierte Tests gegen ACL-Bypass abgesichert?",
+      "recommendedMitigation": "Regelmäßige automatisierte Mandanten-Penetrationstests."
+    }
+  }
+}

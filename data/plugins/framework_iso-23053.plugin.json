@@ -1,0 +1,58 @@
+{
+  "id": "iso-23053",
+  "name": "ISO/IEC 23053:2022 ML System Framework",
+  "shortName": "ISO 23053 ML",
+  "type": "FRAMEWORK",
+  "category": "Industry Standard",
+  "categoryKey": "MANAGEMENT_GOVERNANCE",
+  "categoryLabel": "Zertifizierbare KI-Governance & AIMS",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Internationales Referenzframework für die Architektur und den Lebenszyklus von Machine Learning Systemen und Daten-Pipelines.",
+  "version": "2022 Edition",
+  "organization": "ISO / IEC JTC 1/SC 42",
+  "author": "ISO / IEC JTC 1/SC 42",
+  "description": "Beschreibt grundlegende Konzeptmodelle für KI-Systeme, die Machine Learning nutzen, einschließlich Pipeline-Pipelines, Datenverarbeitung und Inferenzarchitekturen.",
+  "badgeColor": "emerald",
+  "totalControlsCount": 30,
+  "officialUrl": "https://www.iso.org/standard/74440.html",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für ISO/IEC 23053:2022 ML System Framework.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.696Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "iso-23053",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "ISO 23053 ML-SEC-01",
+        "ISO 23053 ML-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach ISO 23053 ML.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß ISO 23053 ML implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "iso-23053",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "ISO 23053 ML-PRIV-01",
+        "ISO 23053 ML-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

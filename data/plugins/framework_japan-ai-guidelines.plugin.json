@@ -1,0 +1,58 @@
+{
+  "id": "japan-ai-guidelines",
+  "name": "Japan AI Guidelines for Business (Cabinet Office)",
+  "shortName": "Japan AI Business Guidelines",
+  "type": "FRAMEWORK",
+  "category": "Governance",
+  "categoryKey": "MANAGEMENT_GOVERNANCE",
+  "categoryLabel": "Zertifizierbare KI-Governance & AIMS",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": false,
+  "whyItMatters": "Verbindliche Orientierungshilfe des japanischen Wirtschaftsministeriums (METI) für Entwickler, Anbieter und geschäftliche Anwender von KI in Japan.",
+  "version": "2024 Final Draft",
+  "organization": "Japan Cabinet Office & METI",
+  "author": "Japan Cabinet Office & METI",
+  "description": "Japanisches KI-Governance-Dokument mit konkreten Handlungsanweisungen für die sichere Erstellung, Einbindung und Nutzung von KI-Diensten im Unternehmensumfeld.",
+  "badgeColor": "amber",
+  "totalControlsCount": 27,
+  "officialUrl": "https://www.meti.go.jp/english/press/2024/0419_001.html",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für Japan AI Guidelines for Business (Cabinet Office).",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.701Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "japan-ai-guidelines",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "Japan AI Business Guidelines-SEC-01",
+        "Japan AI Business Guidelines-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach Japan AI Business Guidelines.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß Japan AI Business Guidelines implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "japan-ai-guidelines",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "Japan AI Business Guidelines-PRIV-01",
+        "Japan AI Business Guidelines-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

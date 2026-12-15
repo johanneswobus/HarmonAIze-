@@ -1,0 +1,6 @@
+{
+  "name": "HarmonAIze: AI Governance & Threat Harmonizer",
+  "description": "Modulare Enterprise-Plattform zur Harmonisierung von KI-Bedrohungsvektoren und internationalen Compliance-Standards (NIST AI RMF, ISO 42001, EU AI Act, SOC 2, MITRE ATLAS). 100% offline mit Audit-Review-Workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

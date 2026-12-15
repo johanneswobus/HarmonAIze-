@@ -1,0 +1,58 @@
+{
+  "id": "nist-sp800-53-ai",
+  "name": "NIST SP 800-53 Rev. 5 AI Security Overlay",
+  "shortName": "NIST SP 800-53 AI",
+  "type": "FRAMEWORK",
+  "category": "Governance",
+  "categoryKey": "CLOUD_INFRASTRUCTURE",
+  "categoryLabel": "Cloud- & Infrastruktursicherheit für KI",
+  "aiSpecificity": "AI_ADAPTED",
+  "importanceLevel": "CRITICAL_LEGAL",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Der offizielle US-Behörden- und Enterprise-Sicherheitskatalog mit speziellem KI-Sicherheits-Overlay für FedRAMP und kritische IT-Infrastrukturen.",
+  "version": "Rev 5 AI Draft",
+  "organization": "NIST (US Dept of Commerce)",
+  "author": "NIST (US Dept of Commerce)",
+  "description": "Definiert über 100 fundamentale Sicherheitskontrollen für KI-Infrastrukturen, Zugriffssteuerung, Modell-Integrität, Datenverschlüsselung und Wiederherstellung.",
+  "badgeColor": "cyan",
+  "totalControlsCount": 65,
+  "officialUrl": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für NIST SP 800-53 Rev. 5 AI Security Overlay.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.701Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "nist-sp800-53-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "NIST SP 800-53 AI-SEC-01",
+        "NIST SP 800-53 AI-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach NIST SP 800-53 AI.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß NIST SP 800-53 AI implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "nist-sp800-53-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "NIST SP 800-53 AI-PRIV-01",
+        "NIST SP 800-53 AI-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

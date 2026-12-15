@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 14mm 12mm;
+  }
+
+  html, body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  }
+
+  /* Verhindert Seitenumbruch innerhalb von Karten, Boxen, Grids und Tabellenzeilen */
+  .pdf-atomic-block,
+  .pdf-export-block,
+  .pdf-card,
+  .pdf-block,
+  .pdf-heading-block,
+  .print-avoid-break,
+  tr,
+  blockquote,
+  pre {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-break-before {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .print-break-after {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  /* Revisionssichere Fußzeile für native Browser-Ausdrucke */
+  .print-page-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding-top: 2mm;
+    border-top: 0.5pt solid #cbd5e1;
+    font-size: 7pt;
+    color: #475569;
+    text-align: center;
+    background: #ffffff;
+  }
+}
+

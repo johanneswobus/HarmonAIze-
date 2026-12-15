@@ -1,0 +1,248 @@
+{
+  "id": "csa-ccm-ai",
+  "name": "Cloud Security Alliance AI Controls (CCM v4.1 + AI)",
+  "shortName": "CSA AI / CCM",
+  "type": "FRAMEWORK",
+  "category": "Governance",
+  "categoryKey": "CLOUD_INFRASTRUCTURE",
+  "categoryLabel": "Cloud- & Infrastruktursicherheit für KI",
+  "aiSpecificity": "AI_ADAPTED",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Spezifische Kontrollen für Cloud-Hosting von Modellen, Mandantenisolierung in Vektor-Datenbanken und API-Schlüsselverwaltung.",
+  "version": "v4.1 + AI Safety Addendum",
+  "organization": "Cloud Security Alliance (CSA)",
+  "author": "Cloud Security Alliance (CSA)",
+  "description": "Spezifische Kontrollmatrix für Cloud- und KI-Architekturen, Mandantentrennung, Schlüsselverwaltung und Modell-Schnittstellen.",
+  "badgeColor": "indigo",
+  "totalControlsCount": 42,
+  "officialUrl": "https://cloudsecurityalliance.org/research/working-groups/ai-safety",
+  "reviewStatus": "UNREVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Initialer Standard-Import. Zwingend: Freigabe durch Lead Auditor vor Konformitätsbewertung erforderlich.",
+  "isActive": true,
+  "importedAt": "2026-09-10T07:02:47.403Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "AIS-04",
+        "AIS-08"
+      ],
+      "controlTitles": [
+        "AI Input Validation",
+        "Adversarial Defense Controls"
+      ],
+      "requirementSummary": "Specifies requirements for validating and sanitizing all inputs to cloud-hosted AI microservices.",
+      "auditQuestion": "Do cloud ingestion points perform pre-execution LLM safety classification?",
+      "recommendedMitigation": "Deploy API gateway plugins with AI-specific WAF rules."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSP-08",
+        "DSP-12",
+        "AIS-05"
+      ],
+      "controlTitles": [
+        "Data Classification",
+        "Sensitive Data Masking",
+        "AI Data Privacy Guardrails"
+      ],
+      "requirementSummary": "Cloud data protection controls requiring masking, anonymization, and encryption of training and inference payloads.",
+      "auditQuestion": "Are sensitive data tags propagated across the AI data ingestion and caching pipeline?",
+      "recommendedMitigation": "Enable automated data masking proxies between frontends and model endpoints."
+    },
+    "risk-supply-chain": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "FULL",
+      "controlIds": [
+        "STA-01",
+        "STA-05",
+        "AIS-02"
+      ],
+      "controlTitles": [
+        "Supply Chain Assessment",
+        "Third-Party Risk Reviews",
+        "AI Model Provenance Tracking"
+      ],
+      "requirementSummary": "Requires comprehensive supply chain assurance for cloud and AI software components.",
+      "auditQuestion": "Are external AI dependencies cataloged in a centralized asset inventory with automated vulnerability alerting?",
+      "recommendedMitigation": "Integrate automated software composition analysis (SCA) with support for ML packages."
+    },
+    "risk-data-model-poisoning": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "AIS-03",
+        "DSP-05"
+      ],
+      "controlTitles": [
+        "AI Data Integrity Assurance",
+        "Data Lifecycle Protection"
+      ],
+      "requirementSummary": "Requires cryptographic protection and integrity verification for all data pipelines feeding cloud AI models.",
+      "auditQuestion": "Are training data buckets protected with write-once-read-many (WORM) storage and strict IAM controls?",
+      "recommendedMitigation": "Lock training data storage with object lock policies and multi-party authorization for modifications."
+    },
+    "risk-improper-output-handling": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "AIS-07",
+        "IVS-04"
+      ],
+      "controlTitles": [
+        "AI Output Sanitization",
+        "Interface Vulnerability Controls"
+      ],
+      "requirementSummary": "Specifies output validation and filtering for cloud microservices consuming AI inference outputs.",
+      "auditQuestion": "Do microservice gateways inspect and clean AI payload responses before downstream relay?",
+      "recommendedMitigation": "Implement API gateway response transformers with schema validation."
+    },
+    "risk-excessive-agency": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "IAM-01",
+        "IAM-07",
+        "AIS-06"
+      ],
+      "controlTitles": [
+        "Identity & Access Governance",
+        "Privileged Access Management",
+        "Autonomous Agent Safeguards"
+      ],
+      "requirementSummary": "Governs access management and identity controls for automated agents operating in cloud environments.",
+      "auditQuestion": "Are agent identities governed under enterprise IAM policies with continuous session auditing?",
+      "recommendedMitigation": "Integrate agents into centralized IAM systems with short-lived OAuth 2.0 tokens."
+    },
+    "risk-system-prompt-leakage": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "GAP",
+      "controlIds": [
+        "DSP-01",
+        "AIS-01"
+      ],
+      "controlTitles": [
+        "Data Security Policy",
+        "AI Asset Governance"
+      ],
+      "requirementSummary": "General cloud data protection controls without specific mechanisms for conversational instruction extraction.",
+      "auditQuestion": "Are system prompts classified under corporate data classification policies?",
+      "recommendedMitigation": "Apply sensitive asset labeling to all production prompt libraries.",
+      "gapExplanation": "CSA CCM lacks specific controls for conversational extraction of prompt instructions."
+    },
+    "risk-vector-rag-weakness": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "FULL",
+      "controlIds": [
+        "DSP-06",
+        "AIS-05",
+        "EKM-02"
+      ],
+      "controlTitles": [
+        "Vector Store Security",
+        "Data Access Isolation",
+        "Encryption of Embeddings"
+      ],
+      "requirementSummary": "Cloud security controls specifying encryption, tenant isolation, and access management for cloud vector stores.",
+      "auditQuestion": "Are vector database snapshots encrypted at rest with customer-managed keys (CMEK)?",
+      "recommendedMitigation": "Enable CMEK encryption and private endpoint connectivity for vector database instances."
+    },
+    "risk-misinformation-hallucination": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "AIS-07",
+        "IVS-01"
+      ],
+      "controlTitles": [
+        "Output Quality Assurance",
+        "System Integrity Monitoring"
+      ],
+      "requirementSummary": "Cloud guidelines for monitoring system accuracy, reliability, and service level agreements (SLAs).",
+      "auditQuestion": "Are model output quality metrics included in cloud service level monitoring dashboards?",
+      "recommendedMitigation": "Track hallucination score trends in production telemetry pipelines."
+    },
+    "risk-unbounded-consumption": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "FULL",
+      "controlIds": [
+        "BCR-02",
+        "IVS-07",
+        "AIS-08"
+      ],
+      "controlTitles": [
+        "Capacity & Availability Planning",
+        "DoS Mitigation",
+        "AI Compute Quotas"
+      ],
+      "requirementSummary": "Cloud infrastructure controls ensuring resilience against distributed denial of service and resource depletion.",
+      "auditQuestion": "Are cloud-hosted AI endpoints shielded behind enterprise DDoS mitigation and Web Application Firewalls?",
+      "recommendedMitigation": "Deploy Cloudflare / AWS Shield / Cloud Armor in front of all model gateway services."
+    },
+    "risk-agent-goal-hijack": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "AIS-06",
+        "IAM-07"
+      ],
+      "controlTitles": [
+        "Autonomous Agent Security",
+        "Privileged Action Verification"
+      ],
+      "requirementSummary": "Cloud controls governing autonomous agent authorizations and runtime boundary enforcement.",
+      "auditQuestion": "Are agent tool invocations subjected to policy-as-code validation before execution against cloud infrastructure?",
+      "recommendedMitigation": "Integrate Open Policy Agent (OPA) / Cedar authorization gates on all agent tool execution endpoints."
+    },
+    "risk-multi-agent-cascade": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "AIS-06",
+        "IAM-03"
+      ],
+      "controlTitles": [
+        "Multi-Agent Mesh Security",
+        "Service-to-Service Authentication"
+      ],
+      "requirementSummary": "Cloud security controls requiring mutual authentication and authorization for inter-service communications.",
+      "auditQuestion": "Are individual AI agents assigned distinct cloud service principals with fine-grained RBAC roles?",
+      "recommendedMitigation": "Assign separate IAM service accounts to each agent persona with minimum required resource permissions."
+    },
+    "risk-memory-poisoning": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "DSP-08",
+        "AIS-05"
+      ],
+      "controlTitles": [
+        "Data Retention & Disposal",
+        "AI Memory Protection"
+      ],
+      "requirementSummary": "Cloud data protection controls requiring defined retention periods and secure disposal of AI conversation histories.",
+      "auditQuestion": "Are data retention policies enforced with automated purging of obsolete agent conversation memories?",
+      "recommendedMitigation": "Configure automated lifecycle policies to archive or delete inactive memory records."
+    },
+    "risk-sandbox-breakout": {
+      "frameworkId": "csa-ccm-ai",
+      "coverage": "FULL",
+      "controlIds": [
+        "IVS-06",
+        "AIS-08"
+      ],
+      "controlTitles": [
+        "Container- & Workload-Sicherheit bei KI"
+      ],
+      "requirementSummary": "Cloud-Virtualisierungskontrollen zur Verhinderung von Privilege Escalation aus Containern.",
+      "auditQuestion": "Laufen Code-Interpreter als unprivilegierter Benutzer mit minimalen Linux-Capabilities?",
+      "recommendedMitigation": "Minimal-Images und Entzug aller Linux Capabilities (CAP_DROP_ALL)."
+    }
+  }
+}

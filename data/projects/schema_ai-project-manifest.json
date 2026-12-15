@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIProjectManifest",
+  "description": "Industriestandard-Schema für KI-System-Protokolle (kombiniert EU AI Act Anhang IV Technische Dokumentation, CycloneDX AI BOM & Google Model Cards)",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "version", "category", "intendedPurpose", "technicalSpecs", "declaredControls"],
+  "properties": {
+    "schemaVersion": { "type": "string", "example": "1.0.0-aibom-eu-annex4" },
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "category": { 
+      "type": "string",
+      "enum": ["BIOMETRIC_VISION", "SYNTHETIC_MEDIA_DETECTOR", "GENERATIVE_LLM_RAG", "AUTONOMOUS_AGENT", "PREDICTIVE_ANALYTICS"]
+    },
+    "intendedPurpose": { "type": "string" },
+    "operationalDomain": { "type": "string" },
+    "deploymentModel": { "type": "string", "enum": ["ON_PREMISE", "EDGE_DEVICE", "CLOUD_SAAS", "HYBRID"] },
+    "technicalSpecs": {
+      "type": "object",
+      "required": ["modelArchitecture", "inputModality", "outputType", "isBiometricProcessing"],
+      "properties": {
+        "modelArchitecture": { "type": "string" },
+        "inputModality": { "type": "array", "items": { "type": "string" } },
+        "outputType": { "type": "string" },
+        "isBiometricProcessing": { "type": "boolean" },
+        "hasRemoteIdentification": { "type": "boolean" },
+        "processesSensitiveData": { "type": "boolean" },
+        "syntheticMediaInvolved": { "type": "boolean" }
+      }
+    },
+    "declaredControls": {
+      "type": "object",
+      "properties": {
+        "hasHumanInTheLoop": { "type": "boolean" },
+        "humanOversightMechanism": { "type": "string" },
+        "hasContinuousLogging": { "type": "boolean" },
+        "loggingRetentionDays": { "type": "number" },
+        "hasAdversarialDefense": { "type": "boolean" },
+        "adversarialTechniques": { "type": "string" },
+        "hasBiasTesting": { "type": "boolean" },
+        "biasMetricsReported": { "type": "string" },
+        "hasC2PASupport": { "type": "boolean" },
+        "hasEmergencyStop": { "type": "boolean" },
+        "hasDlpPiiScrubbing": { "type": "boolean" }
+      }
+    },
+    "knownLimitations": { "type": "array", "items": { "type": "string" } },
+    "falsePositiveImpact": { "type": "string" }
+  }
+}

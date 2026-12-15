@@ -1,0 +1,58 @@
+{
+  "id": "nist-genai",
+  "name": "NIST Generative AI Profile (NIST AI 600-1)",
+  "shortName": "NIST AI 600-1 GenAI",
+  "type": "FRAMEWORK",
+  "category": "Governance",
+  "categoryKey": "MANAGEMENT_GOVERNANCE",
+  "categoryLabel": "Zertifizierbare KI-Governance & AIMS",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Spezifisches GenAI-Profil des NIST für Risiken von Large Language Models, Halluzinationen, Copyright, CBRN-Gefahren und synthetischen Medien.",
+  "version": "2024 Final Profile",
+  "organization": "NIST (US Dept of Commerce)",
+  "author": "NIST (US Dept of Commerce)",
+  "description": "Erweiterung des NIST AI RMF speziell für generative KI-Systeme. Adressiert 12 spezifische GenAI-Risiken wie Halluzinationen, Datenlecks, Urheberrecht und Deepfakes.",
+  "badgeColor": "blue",
+  "totalControlsCount": 48,
+  "officialUrl": "https://www.nist.gov/itl/ai-risk-management-framework/generative-ai-profile",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für NIST Generative AI Profile (NIST AI 600-1).",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.696Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "nist-genai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "NIST AI 600-1 GenAI-SEC-01",
+        "NIST AI 600-1 GenAI-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach NIST AI 600-1 GenAI.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß NIST AI 600-1 GenAI implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "nist-genai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "NIST AI 600-1 GenAI-PRIV-01",
+        "NIST AI 600-1 GenAI-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

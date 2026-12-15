@@ -1,0 +1,58 @@
+{
+  "id": "unesco-ai-ethics",
+  "name": "UNESCO Recommendation on the Ethics of AI",
+  "shortName": "UNESCO AI Ethics",
+  "type": "FRAMEWORK",
+  "category": "Governance",
+  "categoryKey": "SECTORAL_SPECIALIZED",
+  "categoryLabel": "Sektorale & Spezifische KI-Standards",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Erster globaler Konsensrahmen, von 193 Mitgliedstaaten angenommen. Schwerpunkte auf Menschenrechte, Nicht-Diskriminierung und ökologische Nachhaltigkeit.",
+  "version": "2021 Global Recommendation",
+  "organization": "UNESCO",
+  "author": "UNESCO",
+  "description": "Weltweiter Ethikstandard der UNESCO für KI. Fordert Folgenabschätzungen für Menschenrechte, Verbot von Social Scoring und Umweltverträglichkeitsprüfungen von Rechenzentren.",
+  "badgeColor": "violet",
+  "totalControlsCount": 35,
+  "officialUrl": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für UNESCO Recommendation on the Ethics of AI.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "unesco-ai-ethics",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "UNESCO AI Ethics-SEC-01",
+        "UNESCO AI Ethics-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach UNESCO AI Ethics.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß UNESCO AI Ethics implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "unesco-ai-ethics",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "UNESCO AI Ethics-PRIV-01",
+        "UNESCO AI Ethics-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

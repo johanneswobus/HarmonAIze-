@@ -1,0 +1,58 @@
+{
+  "id": "bafin-finra-ai",
+  "name": "BaFin & FINRA AI Guidelines for Financial Services",
+  "shortName": "Finanz-KI (BaFin / FINRA)",
+  "type": "FRAMEWORK",
+  "category": "Regulatory",
+  "categoryKey": "SECTORAL_SPECIALIZED",
+  "categoryLabel": "Sektorale & Spezifische KI-Standards",
+  "aiSpecificity": "AI_ADAPTED",
+  "importanceLevel": "CRITICAL_LEGAL",
+  "isCoreAiStandard": false,
+  "whyItMatters": "Aufsichtsrechtliche Anforderungen für KI im Banken-, Versicherungs- und Kapitalmarktbereich (Risikomodellierung, Fraud Detection, Nachvollziehbarkeit).",
+  "version": "2024 Guidelines",
+  "organization": "BaFin / FINRA",
+  "author": "BaFin / FINRA",
+  "description": "Aufsichtliche Leitlinien der Finanzaufsichten BaFin und FINRA für den Einsatz von KI-Algorithmen. Verlangt strenge Modellvalidierung, Erklärbarkeit (XAI) und Verhinderung von Diskriminierung bei Kredit- und Risikoentscheidungen.",
+  "badgeColor": "amber",
+  "totalControlsCount": 30,
+  "officialUrl": "https://www.bafin.de/",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für BaFin & FINRA AI Guidelines for Financial Services.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "bafin-finra-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "Finanz-KI (BaFin / FINRA)-SEC-01",
+        "Finanz-KI (BaFin / FINRA)-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach Finanz-KI (BaFin / FINRA).",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß Finanz-KI (BaFin / FINRA) implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "bafin-finra-ai",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "Finanz-KI (BaFin / FINRA)-PRIV-01",
+        "Finanz-KI (BaFin / FINRA)-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}

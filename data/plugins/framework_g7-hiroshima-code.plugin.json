@@ -1,0 +1,58 @@
+{
+  "id": "g7-hiroshima-code",
+  "name": "G7 Hiroshima Process International Code of Conduct for AI",
+  "shortName": "G7 Hiroshima AI Code",
+  "type": "FRAMEWORK",
+  "category": "Governance",
+  "categoryKey": "MANAGEMENT_GOVERNANCE",
+  "categoryLabel": "Zertifizierbare KI-Governance & AIMS",
+  "aiSpecificity": "AI_NATIVE",
+  "importanceLevel": "HIGH_GOVERNANCE",
+  "isCoreAiStandard": true,
+  "whyItMatters": "Von den G7-Staaten vereinbarter Verhaltenskodex für Organisationen, die fortgeschrittene KI-Systeme und Frontier Models entwickeln.",
+  "version": "2023/2024 G7 Framework",
+  "organization": "G7 Nations & OECD",
+  "author": "G7 Nations & OECD",
+  "description": "G7-Verhaltenskodex zur Ermittlung und Minderung von Risiken fortgeschrittener KI-Systeme, Veröffentlichung von Transparenzberichten, Watermarking und Red-Teaming.",
+  "badgeColor": "indigo",
+  "totalControlsCount": 22,
+  "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/eng/g7_hiroshima_process.html",
+  "reviewStatus": "REVIEWED",
+  "reviewedBy": "Lead AI Compliance Specialist",
+  "reviewedAt": "2026-09-10T08:00:00.000Z",
+  "reviewNotes": "Verifiziertes Standard-Plugin für G7 Hiroshima Process International Code of Conduct for AI.",
+  "isActive": true,
+  "importedAt": "2026-09-11T11:18:25.700Z",
+  "mappings": {
+    "risk-prompt-injection": {
+      "frameworkId": "g7-hiroshima-code",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "G7 Hiroshima AI Code-SEC-01",
+        "G7 Hiroshima AI Code-ROB-02"
+      ],
+      "controlTitles": [
+        "System Robustness & Input Integrity",
+        "Adversarial Risk Management"
+      ],
+      "requirementSummary": "Schutz gegen unbefugte Manipulation der Modelleingaben und Absicherung der Verarbeitungslogik nach G7 Hiroshima AI Code.",
+      "auditQuestion": "Wurden Maßnahmen gegen Prompt-Manipulation und unerwartete Eingaben gemäß G7 Hiroshima AI Code implementiert?",
+      "recommendedMitigation": "Implementierung von Eingabe-Validierungsfiltern und Integritätsprüfungen."
+    },
+    "risk-sensitive-data-leak": {
+      "frameworkId": "g7-hiroshima-code",
+      "coverage": "PARTIAL",
+      "controlIds": [
+        "G7 Hiroshima AI Code-PRIV-01",
+        "G7 Hiroshima AI Code-DAT-03"
+      ],
+      "controlTitles": [
+        "Data Confidentiality & Privacy Governance",
+        "Output Minimization"
+      ],
+      "requirementSummary": "Gewährleistung des Datenschutzes und Verhinderung von vertraulichen Datenabflüssen bei Modellinteraktionen.",
+      "auditQuestion": "Wird der Ausgabestrom auf personenbezogene oder geschäftskritische Daten überwacht?",
+      "recommendedMitigation": "Integration von Data Loss Prevention (DLP) und PII-Maskierung."
+    }
+  }
+}
